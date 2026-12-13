@@ -62,9 +62,28 @@ function panelShot(dir, { openPanel, getPanel } = {}) {
   }, 4500);
 }
 
+// PET_SNAPSHOT_WELCOME=1（配合全新的 PET_USER_DATA）：截第一次启动弹出的欢迎页，再模拟点「去填 Key」截跳过去的设置页
+function welcomeShot(dir, { getPanel } = {}) {
+  if (!getPanel) return;
+  const shot = async (name) => {
+    const p = getPanel();
+    if (!p || p.isDestroyed()) return false;
+    const img = await p.webContents.capturePage();
+    fs.writeFileSync(path.join(dir, name), img.toPNG());
+    return true;
+  };
+  setTimeout(async () => {
+    if (!(await shot("w1_welcome.png"))) return fs.writeFileSync(path.join(dir, "w_none.txt"), "没有弹出欢迎页");
+    await getPanel().webContents.executeJavaScript('document.querySelector("[data-pick=key]").click()');
+    await new Promise((r) => setTimeout(r, 900));
+    await shot("w2_after_key.png");
+  }, 6500);
+}
+
 function run(win, sendPet, dir, sendChat, extra) {
   fs.mkdirSync(dir, { recursive: true });
   if (process.env.PET_SNAPSHOT_PANEL) panelShot(dir, extra);
+  if (process.env.PET_SNAPSHOT_WELCOME) welcomeShot(dir, extra);
   // PET_SNAPSHOT_CHAR=gpt：启动后先切到这个角色再截图
   if (process.env.PET_SNAPSHOT_CHAR && extra && extra.switchCharacter) {
     setTimeout(() => extra.switchCharacter(process.env.PET_SNAPSHOT_CHAR), 300);

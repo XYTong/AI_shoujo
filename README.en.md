@@ -194,6 +194,7 @@ The default Claude persona draws on the community canon from the Moegirlpedia "C
 - `PET_SNAPSHOT_CHAT=1`: add one AI chat round to the screenshot script
 - `PET_SNAPSHOT_PANEL=1`: open the settings panel and capture the long-term memory section
 - `PET_SNAPSHOT_CHAR=gpt`: switch to this character before taking screenshots
+- `PET_SNAPSHOT_WELCOME=1`: with a fresh `PET_USER_DATA`, capture the first-run welcome page, then simulate clicking "去填 Key" (enter a key) and capture again
 - `PET_SNAPSHOT_LOOK=1`: gaze test only: stay in the idle pose, put the cursor left, right, up and down for one shot each, then burst-capture blinking and lip-sync
 
 ### The "Front · all expressions" looks of the other three

@@ -55,7 +55,8 @@ let quitting = false;
 function loadManifest() {
   const file = path.join(ASSETS, "manifest.json");
   if (!fs.existsSync(file)) {
-    dialog.showErrorBox("缺少素材", "找不到 assets/manifest.json。\n请先在 desktop-pet 目录运行：python scripts/build_assets.py");
+    dialog.showErrorBox("缺少素材", "找不到 assets/manifest.json，程序文件可能不完整。\n" +
+      (app.isPackaged ? "请重新下载安装：https://github.com/XYTong/AI_shoujo/releases" : "请在项目根目录运行：python scripts/build_assets.py"));
     app.exit(1);
   }
   return JSON.parse(fs.readFileSync(file, "utf-8"));
@@ -364,7 +365,7 @@ function publicConfig() {
   const cfg = store.get();
   const keys = {};
   for (const id of Object.keys(cfg.providers)) keys[id] = store.hasKey(id);
-  return { ...cfg, keys, manifest };
+  return { ...cfg, keys, manifest, appVersion: app.getVersion() };
 }
 
 function applyConfig(patch) {
@@ -513,6 +514,10 @@ app.whenReady().then(() => {
   registerIpc();
   createPet();
   createTray();
+  // 第一次启动：打完招呼后弹出欢迎页，引导选一种 AI（截图测试时只有 PET_SNAPSHOT_WELCOME=1 才弹）
+  if (!store.get("onboarded") && (!process.env.PET_SNAPSHOT_DIR || process.env.PET_SNAPSHOT_WELCOME)) {
+    setTimeout(() => { store.set({ onboarded: true }); openPanel("welcome"); }, 2500);
+  }
   // 开了开机自启的话，每次启动按当前位置重新登记一次：项目文件夹搬过家后，自启项也跟着更新
   if (store.get("autoStart") && !process.env.PET_SNAPSHOT_DIR) {
     try { app.setLoginItemSettings({ openAtLogin: true, path: process.execPath, args: app.isPackaged ? [] : [ROOT] }); }

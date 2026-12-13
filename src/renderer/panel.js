@@ -8,6 +8,8 @@
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
     document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("on", s.id === "tab-" + tab));
     if (tab === "chat") setTimeout(() => $("chat-input").focus(), 50);
+    if (tab === "welcome") initWelcome();
+    document.querySelector(".tab.on")?.scrollTo(0, 0);
   }
   document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
   api.on("panel:tab", showTab);
@@ -79,7 +81,8 @@
     $("base-url").placeholder = cc ? "留空 = 自动查找"
       : p.kind === "anthropic" ? "留空 = 官方地址 https://api.anthropic.com" : "例如 https://api.example.com/v1";
     $("model").value = p.model || "";
-    $("model").placeholder = cc ? "留空 = 账号默认；也可填 sonnet / opus / haiku" : "例如 claude-opus-5-5";
+    $("model").placeholder = cc ? "留空 = 账号默认；也可填 sonnet / opus / haiku"
+      : p.kind === "anthropic" ? "例如 claude-opus-5-5" : "点右边「获取模型列表」选一个";
     $("effort").value = p.effort || "low";
     $("effort-row").style.display = p.kind === "anthropic" || cc ? "" : "none";
     $("anthropic-hint").style.display = p.kind === "anthropic" ? "" : "none";
@@ -253,11 +256,58 @@
   $("top").addEventListener("change", (e) => set({ alwaysOnTop: e.target.checked }));
   $("autostart").addEventListener("change", (e) => set({ autoStart: e.target.checked }));
 
+  // ---------- 欢迎页（第一次启动时弹出，引导选一种 AI） ----------
+  function charLabel() {
+    const chars = (cfg && cfg.manifest.characters) || {};
+    return (chars[cfg && cfg.character] || {}).name || "她";
+  }
+  async function initWelcome() {
+    if (!cfg) return; // 配置还没读到：读完后会再调一次
+    $("tab-welcome").querySelector(".w-name").textContent = charLabel();
+    const st = $("w-cc-status");
+    st.textContent = "正在查找 Claude Code…"; st.className = "w-status hint";
+    const found = await api.invoke("claude:detect", "");
+    $("w-cc").classList.toggle("found", !!found);
+    $("w-cc-steps").style.display = found ? "none" : "";
+    st.textContent = found
+      ? "✓ 已找到 Claude Code。如果还没登录过，先在终端运行一次 claude auth login --claudeai"
+      : "没找到 Claude Code，按下面三步装好再来：";
+    st.className = "w-status " + (found ? "ok" : "bad");
+  }
+  /** 跳到设置页的 AI 模型一栏，预先选好服务商（还没保存，用户填完点保存才生效） */
+  function goAI(provider, hint) {
+    showTab("settings");
+    if (provider && cfg.providers[provider]) { $("provider").value = provider; fillProvider(); }
+    status(hint || "", null);
+    setTimeout(() => {
+      $("provider").scrollIntoView({ block: "center" });
+      const k = $("api-key");
+      (k.offsetParent ? k : $("provider")).focus();
+    }, 60);
+  }
+  document.querySelectorAll("#tab-welcome [data-pick]").forEach((b) => b.addEventListener("click", async () => {
+    const pick = b.dataset.pick;
+    if (pick === "later") { window.close(); return; }
+    if (pick === "claudecode") {
+      $("provider").value = "claudecode"; fillProvider();
+      await saveAI();
+      goAI("claudecode", "已切到 Claude 订阅。点「保存并测试」试一下吧");
+    } else if (pick === "key") {
+      // 还停在默认的 Claude 订阅上时，先帮忙选 DeepSeek；已经选过别的就保持
+      goAI(cfg.provider === "claudecode" ? "deepseek" : cfg.provider, "选好服务商，填 API Key，点「获取模型列表」选一个模型，再点「保存并测试」");
+    } else if (pick === "ollama") {
+      goAI("ollama", "Ollama 开着的话，点「获取模型列表」选一个模型，再点「保存并测试」");
+    }
+  }));
+  $("open-welcome").addEventListener("click", (e) => { e.preventDefault(); showTab("welcome"); });
+
   api.on("pet:config", (c) => { cfg = c; });
 
   (async () => {
     cfg = await api.invoke("cfg:get");
     render();
+    $("about-version").textContent = cfg.appVersion ? "v" + cfg.appVersion : "";
+    if ($("tab-welcome").classList.contains("on")) initWelcome();
     await loadHistory();
     loadMemory();
     api.invoke("chat:busy").then(setBusy);

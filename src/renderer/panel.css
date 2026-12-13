@@ -48,3 +48,19 @@ button:disabled { opacity: .55; cursor: default; }
 code { background: #fbeadb; padding: 1px 4px; border-radius: 4px; }
 .credit { background: #fff; border: 1px solid #f0d8bf; padding: 10px; border-radius: 8px; user-select: text; }
 .ok { color: #3c8a4a; } .bad { color: #b4532a; }
+
+/* 欢迎页 */
+.w-title { margin: 4px 0 8px; font-size: 18px; color: #c0601f; }
+.w-tips { margin: 0 0 6px; padding-left: 18px; color: #6b4a36; line-height: 1.8; }
+.w-card { background: #fff; border: 1px solid #f0d8bf; border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.w-card.found { border-color: #9fd0a8; }
+.w-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.w-head b { font-size: 14.5px; color: #4a3426; }
+.w-tag { font-size: 11.5px; color: #c06a2a; background: #fff3e4; border: 1px solid #f6d6b6; border-radius: 999px; padding: 0 8px; }
+.w-card p { margin: 6px 0; color: #6b4a36; line-height: 1.6; }
+.w-card button { margin-top: 4px; }
+.w-steps p { margin: 3px 0; }
+.w-status { font-size: 12.5px; }
+.w-later { justify-content: flex-end; margin: 6px 0 4px; }
+a { color: #c0601f; }
+code.sel { user-select: all; }

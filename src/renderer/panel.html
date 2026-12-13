@@ -118,12 +118,50 @@
     <p class="hint">快捷键：Ctrl+Alt+D 呼出聊天框。双击她也可以聊天，单击头会被摸头，按住可以拖动，Ctrl+滚轮缩放，右键打开菜单。</p>
   </section>
 
+  <section id="tab-welcome" class="tab">
+    <h2 class="w-title">欢迎！<span class="w-name">她</span>已经住进你的桌面啦</h2>
+    <ul class="w-tips">
+      <li>按住可以拖动，单击头会被摸头，Ctrl + 滚轮缩放</li>
+      <li>右键她打开菜单：换角色、换表情和动作、设置</li>
+      <li>脚下的输入框可以打字聊天，Ctrl+Alt+D 随时呼出</li>
+    </ul>
+    <h3>想和她聊天，先选一种 AI</h3>
+    <p class="hint">不设置也能用：她会动、会看你、会说自带的台词，只是不能对话。随时可以在右键 →「设置」里改。</p>
+
+    <div class="w-card" id="w-cc">
+      <div class="w-head"><b>Claude 订阅</b><span class="w-tag">免 API Key</span></div>
+      <p>有 Claude Pro / Max 订阅就能直接用，聊天占用订阅额度。需要本机装好 Claude Code 并登录一次。</p>
+      <p class="w-status" id="w-cc-status">正在查找 Claude Code…</p>
+      <div class="w-steps" id="w-cc-steps">
+        <p>1. 安装 Claude Code：<a href="https://code.claude.com/docs/en/setup" target="_blank">安装说明</a></p>
+        <p>2. 在终端里登录：<code class="sel">claude auth login --claudeai</code></p>
+        <p>3. 回到这里点「用这个」</p>
+      </div>
+      <button type="button" data-pick="claudecode">用这个</button>
+    </div>
+
+    <div class="w-card">
+      <div class="w-head"><b>填 API Key</b><span class="w-tag">DeepSeek / Kimi / 通义千问 / OpenAI…</span></div>
+      <p>在 AI 服务的网站上申请一个 API Key，按用量付费，一般聊天很便宜。比如 <a href="https://platform.deepseek.com/" target="_blank">DeepSeek 开放平台</a>。</p>
+      <button type="button" data-pick="key">去填 Key</button>
+    </div>
+
+    <div class="w-card">
+      <div class="w-head"><b>本地模型</b><span class="w-tag">Ollama，免费、离线</span></div>
+      <p>装好 <a href="https://ollama.com/download" target="_blank">Ollama</a> 并下载一个模型（比如 <code class="sel">ollama pull qwen3</code>），不联网也能聊。电脑配置越好回复越快。</p>
+      <button type="button" data-pick="ollama">用 Ollama</button>
+    </div>
+
+    <div class="row w-later"><button type="button" class="ghost" data-pick="later">以后再说</button></div>
+  </section>
+
   <section id="tab-about" class="tab">
-    <h3>Claude大小姐桌宠</h3>
-    <p>Live2D 风格的动态立绘桌面宠物：网格变形实现呼吸、转头、头发和裙摆的物理摆动，多套表情和动作，可以连接 Claude 等各种 AI 模型聊天。</p>
+    <h3>AI少女桌宠</h3>
+    <p>Claude大小姐、GPT白龙娘、Gemini猫猫、Grok雌小鬼：会转头看你、能陪你聊天的二次元 AI 娘桌面宠物。</p>
+    <p><a href="https://xytong.github.io/AI_shoujo/" target="_blank">项目主页</a> · <a href="https://github.com/XYTong/AI_shoujo" target="_blank">GitHub</a> · <a href="https://github.com/XYTong/AI_shoujo/releases" target="_blank">检查更新</a> · <a href="#" id="open-welcome">打开欢迎页</a> <span class="hint" id="about-version"></span></p>
     <h3>署名</h3>
-    <p class="credit">素材：Claude大小姐的日记本（github.com/opsCar/claude-daxiaojie-assets）· 角色设定：ZipZipPipe（胖次狐）· 设定图：lmy414/ai-chan-sheets · CC BY-NC-SA 4.0</p>
-    <p class="hint">本程序和素材仅限非商业用途。这是同人作品，和 Anthropic 官方没有关系；「Claude」是 Anthropic 的商标。</p>
+    <p class="credit">角色原案：ZipZipPipe（胖次狐）· 素材：opsCar/claude-daxiaojie-assets、yqydy/dsh-whale-galgame、sus66618/ai-girls-gallery、lmy414/ai-chan-sheets · 分层：See-through · CC BY-NC-SA 4.0</p>
+    <p class="hint">仅限非商业用途。这是同人作品，和 Anthropic、OpenAI、Google、xAI 官方没有关系；Claude、GPT、Gemini、Grok 是各自公司的商标。代码由 Claude大小姐（Claude Code）编写。</p>
     <p class="hint" id="about-paths"></p>
   </section>
 
