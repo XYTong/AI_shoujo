@@ -82,6 +82,7 @@ const DEFAULTS = {
   legStretch: 1.3,      // 腿长倍率（全身形象，腰线以下分摊拉伸；1 = 原样）
   followMouse: true,
   showInput: true,      // 脚下常驻聊天输入框
+  aiTouch: true,        // 点她时让 AI 按人设回应（没设置 AI、冷却中时用自带台词）
   bubbleSeconds: 8,
   userName: "",
   persona: DEFAULT_PERSONA,

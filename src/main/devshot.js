@@ -80,7 +80,27 @@ function welcomeShot(dir, { getPanel } = {}) {
   }, 6500);
 }
 
+// PET_SNAPSHOT_TOUCH=1：导出整张图的部位划分（regions.json），再模拟点几下：
+// 摸头（走 AI）→ 冷却内戳身体（走本地台词）→ 冷却后连戳脸 3 下（走 AI，次数合并）
+function touchShot(win, dir) {
+  const js = (code) => win.webContents.executeJavaScript(code);
+  const shot = async (name) => fs.writeFileSync(path.join(dir, name), (await win.webContents.capturePage()).toPNG());
+  setTimeout(async () => {
+    const grid = await js(`(() => { const out = []; for (let j = 0; j < 120; j++) { const row = []; for (let i = 0; i < 60; i++) row.push(window.__petRegion((i + 0.5) / 60, (j + 0.5) / 120)); out.push(row); } return out; })()`);
+    fs.writeFileSync(path.join(dir, "regions.json"), JSON.stringify(grid));
+  }, 2500);
+  const at = (ms, fn) => setTimeout(fn, ms);
+  at(3500, () => js("window.__petTouch(0.5, 0.02)"));
+  at(4600, () => shot("t1_head_reacting.png"));
+  at(6000, () => shot("t2_head_reply.png"));
+  at(6500, () => js("window.__petTouch(0.5, 0.3)"));
+  at(11000, () => shot("t3_body_local.png"));
+  at(16000, () => js("(() => { const [u, v] = window.__petFace(); [0, 200, 400].forEach((t) => setTimeout(() => window.__petTouch(u, v + 0.01), t)); })()"));
+  at(20000, () => shot("t4_face_x3_reply.png"));
+}
+
 function run(win, sendPet, dir, sendChat, extra) {
+  if (process.env.PET_SNAPSHOT_TOUCH) { fs.mkdirSync(dir, { recursive: true }); touchShot(win, dir); return; }
   fs.mkdirSync(dir, { recursive: true });
   if (process.env.PET_SNAPSHOT_PANEL) panelShot(dir, extra);
   if (process.env.PET_SNAPSHOT_WELCOME) welcomeShot(dir, extra);

@@ -140,6 +140,7 @@
     $("show-input").checked = cfg.showInput;
     $("mem-on").checked = cfg.longMemory !== false;
     $("idle").checked = cfg.idleChatter;
+    $("ai-touch").checked = cfg.aiTouch !== false;
     $("top").checked = cfg.alwaysOnTop;
     $("autostart").checked = cfg.autoStart;
   }
@@ -253,6 +254,7 @@
   $("follow").addEventListener("change", (e) => set({ followMouse: e.target.checked }));
   $("show-input").addEventListener("change", (e) => set({ showInput: e.target.checked }));
   $("idle").addEventListener("change", (e) => set({ idleChatter: e.target.checked }));
+  $("ai-touch").addEventListener("change", (e) => set({ aiTouch: e.target.checked }));
   $("top").addEventListener("change", (e) => set({ alwaysOnTop: e.target.checked }));
   $("autostart").addEventListener("change", (e) => set({ autoStart: e.target.checked }));
 

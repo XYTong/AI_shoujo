@@ -134,8 +134,7 @@ git push origin v1.0.0
 
 | Action | Effect |
 | --- | --- |
-| Click her head | Head pat |
-| Click her body | Poke |
+| Click her | Different reactions per spot: head pat, poke her cheek, hold her hand, brush her skirt, touch wings / tail… Quick clicks are merged. With an AI set up, the AI replies in character; otherwise she uses built-in lines (can be turned off in settings) |
 | Drag | Move her (her hair swings) |
 | Input box at her feet | Type to chat, Enter to send; while she replies the button turns into ■, click to stop (always shown by default; turn off in the right-click menu or settings) |
 | Double-click / Ctrl+Alt+D | Focus the input box; with the always-on box turned off, double-click opens it |
@@ -194,6 +193,7 @@ The default Claude persona draws on the community canon from the Moegirlpedia "C
 - `PET_SNAPSHOT_CHAT=1`: add one AI chat round to the screenshot script
 - `PET_SNAPSHOT_PANEL=1`: open the settings panel and capture the long-term memory section
 - `PET_SNAPSHOT_CHAR=gpt`: switch to this character before taking screenshots
+- `PET_SNAPSHOT_TOUCH=1`: export the click-region map (`regions.json`), then simulate a head pat, a body poke and three quick cheek pokes, with screenshots
 - `PET_SNAPSHOT_WELCOME=1`: with a fresh `PET_USER_DATA`, capture the first-run welcome page, then simulate clicking "去填 Key" (enter a key) and capture again
 - `PET_SNAPSHOT_LOOK=1`: gaze test only: stay in the idle pose, put the cursor left, right, up and down for one shot each, then burst-capture blinking and lip-sync
 

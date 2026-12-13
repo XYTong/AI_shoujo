@@ -394,6 +394,46 @@ function applyConfig(patch) {
   refreshTray();
 }
 
+// ---------- 点她 ----------
+// 渲染进程按部位判定、合并连点后发来 { region, count }；设置好 AI 时交给 AI 按人设回应，否则用本地台词
+const TOUCH_TEXT = {
+  head: "摸了摸你的头", hair: "拨弄了一下你的头发", face: "轻轻戳了戳你的脸颊", ears: "摸了摸你的耳朵",
+  headwear: "碰了碰你头上的饰品", arm: "拉了拉你的袖子", hand: "牵了牵你的手", body: "戳了戳你",
+  skirt: "不小心碰到了你的裙摆", leg: "戳了戳你的膝盖", feet: "戳了戳你的鞋尖",
+  wings: "摸了摸你的翅膀", tail: "摸了摸你的尾巴", item: "碰了碰你手里拿着的东西",
+};
+const TOUCH_COOLDOWN = 5000; // 两次 AI 回应之间至少隔这么久，期间的点击用本地台词，免得刷用量
+let lastTouchAI = 0;
+let claudeFound = { at: 0, path: null };
+
+/** 当前 AI 服务看起来能用吗（不发请求，只看有没有 Key / 模型 / claude 程序） */
+function aiReady() {
+  const cfg = store.get();
+  const p = cfg.providers[cfg.provider];
+  if (!p) return false;
+  if (p.kind === "claude-code") {
+    // 查找 claude 要跑一次 where，缓存一分钟
+    if (Date.now() - claudeFound.at > 60000) claudeFound = { at: Date.now(), path: findClaude(p.baseURL) };
+    return !!claudeFound.path;
+  }
+  if (!p.model) return false;
+  if (store.hasKey(cfg.provider) || p.noKey) return true;
+  if (p.kind === "anthropic") {
+    return !!process.env.ANTHROPIC_API_KEY || fs.existsSync(path.join(require("os").homedir(), ".config", "anthropic"));
+  }
+  return false;
+}
+
+function onTouch(region, count) {
+  const text = TOUCH_TEXT[region] || TOUCH_TEXT.body;
+  const now = Date.now();
+  const useAI = store.get("aiTouch") !== false && !chatBusy && now - lastTouchAI > TOUCH_COOLDOWN && aiReady();
+  if (!useAI) { sendPet("pet:touch-local", { region }); return; }
+  lastTouchAI = now;
+  const n = Math.max(1, Math.min(20, Number(count) || 1));
+  sendChat(n > 1 ? `（连续 ${n} 下：${text}）` : `（${text}）`, "touch");
+}
+
 // ---------- 对话 ----------
 let chatBusy = false;
 function sendChat(text, source = "pet") {
@@ -470,6 +510,7 @@ function registerIpc() {
   ipcMain.on("panel:open", (_e, tab) => openPanel(tab));
   ipcMain.on("chat:send", (_e, text) => sendChat(text));
   ipcMain.on("chat:abort", () => ai.abort());
+  ipcMain.on("pet:touch", (_e, t) => { if (t && typeof t.region === "string") onTouch(t.region, t.count); });
   ipcMain.on("pet:say-local", (_e, entry) => {
     // 本地台词（不走 AI）也记进对话记录，方便上下文连贯
     if (entry && entry.content) {
