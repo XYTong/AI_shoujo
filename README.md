@@ -2,7 +2,7 @@
 
 # AI少女桌宠 · AI Shoujo
 
-**中文** | [English](README.en.md)
+**中文** | [English](README.en.md) · [项目主页](https://xytong.github.io/AI_shoujo/)
 
 **会转头看你、能陪你聊天的二次元 AI 娘桌面宠物**
 
