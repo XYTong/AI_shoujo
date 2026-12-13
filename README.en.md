@@ -2,7 +2,7 @@
 
 # AI Shoujo · AI少女桌宠
 
-[中文](README.md) | **English**
+[中文](README.md) | **English** · [Website](https://xytong.github.io/AI_shoujo/?lang=en)
 
 **Anime AI-chan desktop pets that turn to look at you and chat with you**
 
