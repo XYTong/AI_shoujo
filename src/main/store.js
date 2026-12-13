@@ -68,7 +68,8 @@ const OLD_DEFAULT_PERSONAS = [`你是「Claude大小姐」，一位住在用户�
 - 对方累了就提醒休息，难过就安慰，开心就一起开心。不说教，不冷漠。`];
 
 const DEFAULTS = {
-  version: 7,
+  version: 8,
+  onboarded: false,    // 第一次启动时弹出欢迎页（引导选 AI），弹过就不再弹
   character: "claude", // 当前角色；下面的 persona / skin / provider 是当前角色的，其他角色的存在 chars 里
   chars: {},
   skin: "claude_noble",
@@ -174,6 +175,10 @@ class Store {
         .replace(/ ?DeepSeek ?娘/g, "大肥鱼").replace(/Gemini猫娘/g, "Gemini猫猫").replace(/也认识 Gemini 娘/g, "也认识 Gemini猫猫");
       this.data.persona = rename(this.data.persona);
       for (const c of Object.values(this.data.chars || {})) if (c && c.persona) c.persona = rename(c.persona);
+    }
+    if (ver < 8 && raw.version) {
+      // 欢迎页是新装才弹：已经在用的老用户（配置文件早就有了）直接当作看过
+      this.data.onboarded = true;
     }
     this.data.version = DEFAULTS.version;
     if (!CHAR_DEFAULTS[this.data.character]) this.data.character = "claude";

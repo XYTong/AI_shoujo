@@ -2,6 +2,18 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+
+- 第一次启动时弹出欢迎页：介绍基本操作，引导选一种 AI（Claude 订阅 / 填 API Key / 本地 Ollama），会自动检测本机有没有 Claude Code。老用户升级后不会弹。
+- 「关于」页更新：项目主页、GitHub、检查更新的链接，显示版本号，可以重新打开欢迎页。
+
+### 修复
+
+- 素材缺失时的提示不再提旧的 desktop-pet 目录；安装版会提示重新下载。
+- 选 DeepSeek 等 OpenAI 兼容服务时，模型输入框不再显示 Claude 的模型名做例子。
+
 ## [1.0.0] - 2026-12-13
 
 第一个正式版本。
@@ -29,4 +41,5 @@
 - Windows：安装版和免安装版（x64）。
 - Linux：`.deb` 和 `.AppImage`（x86_64）。
 
+[Unreleased]: https://github.com/XYTong/AI_shoujo/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/XYTong/AI_shoujo/releases/tag/v1.0.0
