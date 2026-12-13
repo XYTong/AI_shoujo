@@ -192,6 +192,7 @@ AI 回复开头会带 `[表情|动作]` 标签，例如 `[smile|nod]`。程序�
 - `PET_SNAPSHOT_CHAT=1`：截图脚本里再加一轮 AI 对话
 - `PET_SNAPSHOT_PANEL=1`：打开设置面板，截一张「长期记忆」区域
 - `PET_SNAPSHOT_CHAR=gpt`：启动后先切到这个角色再截图
+- `PET_SNAPSHOT_WELCOME=1`：配合一个全新的 `PET_USER_DATA`，截第一次启动弹出的欢迎页，再模拟点「去填 Key」截一张
 - `PET_SNAPSHOT_LOOK=1`：只测视线：停在待机姿势，鼠标依次放到左、右、上、下各截一张，再连拍抓眨眼和说话时的口型
 
 ### 三位 AI 娘的「正面·表情全」形象
