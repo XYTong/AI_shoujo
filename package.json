@@ -1,0 +1,133 @@
+{
+  "name": "ai-shoujo",
+  "productName": "Claude大小姐桌宠",
+  "version": "1.0.0",
+  "description": "AI少女桌宠：会转头看你、能陪你聊天的二次元 AI 娘桌面宠物（Claude大小姐、GPT白龙娘、Gemini猫猫、Grok雌小鬼）",
+  "keywords": [
+    "desktop-pet",
+    "desktop-mascot",
+    "electron",
+    "live2d",
+    "anime",
+    "ai-chan",
+    "claude",
+    "chatgpt",
+    "gemini",
+    "grok",
+    "llm-chat",
+    "桌宠",
+    "桌面宠物",
+    "AI娘",
+    "AI少女",
+    "二次元",
+    "看板娘",
+    "Claude大小姐",
+    "Claude娘"
+  ],
+  "homepage": "https://github.com/XYTong/AI_shoujo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/XYTong/AI_shoujo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/XYTong/AI_shoujo/issues"
+  },
+  "author": {
+    "name": "XY Tong",
+    "email": "XYTong@users.noreply.github.com",
+    "url": "https://github.com/XYTong"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "assets": "python scripts/build_assets.py",
+    "dist": "electron-builder --win --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "com.claude-daxiaojie.pet",
+    "productName": "Claude大小姐桌宠",
+    "copyright": "© 2026 XY Tong · CC BY-NC-SA 4.0 · 角色原案 ZipZipPipe（胖次狐）",
+    "artifactName": "AI-Shoujo-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "CREDITS.md"
+    ],
+    "publish": null,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Claude大小姐桌宠",
+      "artifactName": "AI-Shoujo-${version}-win-x64-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "AI-Shoujo-${version}-win-x64-portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "executableName": "ai-shoujo",
+      "category": "Utility",
+      "synopsis": "会转头看你、能连 AI 聊天的 AI 少女桌面宠物",
+      "maintainer": "XY Tong <XYTong@users.noreply.github.com>"
+    },
+    "deb": {
+      "artifactName": "ai-shoujo_${version}_amd64.${ext}"
+    },
+    "appImage": {
+      "artifactName": "AI-Shoujo-${version}-linux-x86_64.${ext}"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "openai": "^7.74.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

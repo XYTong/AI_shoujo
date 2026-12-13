@@ -1,0 +1,112 @@
+# 发版：推送 v* 标签（如 v1.0.0）时，在 Windows 和 Ubuntu 上分别打包，
+# 然后建 GitHub Release，附上安装包、SHA256 校验和，说明取自 CHANGELOG.md 里对应版本的那一节。
+# 也可以在 Actions 页面手动运行（只打包、上传构建产物，不发 Release）。
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            script: dist:win
+            files: |
+              dist/*.exe
+          - name: Linux
+            os: ubuntu-latest
+            script: dist:linux
+            files: |
+              dist/*.deb
+              dist/*.AppImage
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          pkg="v$(node -p "require('./package.json').version")"
+          if [ "$pkg" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::package.json 的版本是 $pkg，和标签 ${GITHUB_REF_NAME} 不一致"
+            exit 1
+          fi
+
+      - name: Package
+        run: npm run ${{ matrix.script }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: release
+        run: sha256sum * | tee SHA256SUMS.txt
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          awk -v v="$ver" '
+            /^## / { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "CHANGELOG.md 里没有 $ver 这一节" > notes.md; fi
+          cat >> notes.md <<'EOF'
+
+          ---
+
+          **下载哪个？**
+
+          | 系统 | 文件 |
+          |---|---|
+          | Windows（推荐） | `AI-Shoujo-*-win-x64-setup.exe`：安装版，带开始菜单和桌面快捷方式 |
+          | Windows（免安装） | `AI-Shoujo-*-win-x64-portable.exe`：双击即用 |
+          | Debian / Ubuntu | `ai-shoujo_*_amd64.deb`：`sudo apt install ./ai-shoujo_*_amd64.deb` |
+          | 其他 Linux | `AI-Shoujo-*-linux-x86_64.AppImage`：`chmod +x` 后直接运行 |
+
+          安装包没有代码签名，Windows 第一次运行时 SmartScreen 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
+          可以用 `SHA256SUMS.txt` 校验下载的文件。
+
+          素材来源与署名见 [CREDITS.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CREDITS.md)；仅限非商业用途（CC BY-NC-SA 4.0）。
+          EOF
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: AI 少女桌宠 ${{ github.ref_name }}
+          body_path: notes.md
+          files: release/*
+          fail_on_unmatched_files: true

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Claude大小姐</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <nav>
+    <button data-tab="chat" class="on">对话</button>
+    <button data-tab="settings">设置</button>
+    <button data-tab="about">关于</button>
+  </nav>
+
+  <section id="tab-chat" class="tab on">
+    <div id="log"></div>
+    <form id="chat-form" autocomplete="off">
+      <textarea id="chat-input" rows="2" placeholder="Enter 发送，Shift+Enter 换行"></textarea>
+      <div class="col">
+        <button type="submit" id="chat-send">发送</button>
+        <button type="button" id="chat-clear" class="ghost">清空记录</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <p class="hint" id="char-hint"></p>
+    <h3>AI 模型</h3>
+    <label>服务商
+      <select id="provider"></select>
+    </label>
+    <div class="hint" id="cc-hint">
+      用你的 <b>Claude 订阅（Pro / Max）</b>聊天，不需要 API Key，也不用另买 API 额度。<br>
+      需要本机有 Claude Code，并且登录过一次：打开终端运行 <code>claude</code>，输入 <code>/login</code>，选订阅账号登录。<br>
+      聊天会占用订阅的用量额度（和 claude.ai 共用）。<span id="cc-path"></span>
+    </div>
+    <label id="key-row">API Key <span class="hint" id="key-state"></span>
+      <div class="row">
+        <input id="api-key" type="password" placeholder="留空则保持不变">
+        <button type="button" id="key-clear" class="ghost">删除</button>
+      </div>
+    </label>
+    <p class="hint" id="anthropic-hint">Claude：可以填 API Key；也可以留空，程序会自动使用环境变量 ANTHROPIC_API_KEY，或者 <code>ant auth login</code> 登录后的凭据。</p>
+    <label><span id="base-url-label">Base URL</span>
+      <input id="base-url" type="text" placeholder="接口地址">
+    </label>
+    <label>模型
+      <div class="row">
+        <input id="model" type="text" list="model-list" placeholder="例如 claude-opus-5-5">
+        <datalist id="model-list"></datalist>
+        <button type="button" id="fetch-models" class="ghost">获取模型列表</button>
+      </div>
+    </label>
+    <label id="effort-row">思考深度（effort）
+      <select id="effort">
+        <option value="low">low（聊天推荐，快）</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+        <option value="default">模型默认</option>
+      </select>
+    </label>
+    <div class="row">
+      <button type="button" id="save-ai">保存</button>
+      <button type="button" id="test-ai" class="ghost">保存并测试</button>
+      <span id="ai-status" class="hint"></span>
+    </div>
+
+    <h3>人设</h3>
+    <label>她怎么称呼你
+      <input id="user-name" type="text" placeholder="可留空">
+    </label>
+    <label>人设提示词
+      <textarea id="persona" rows="8"></textarea>
+    </label>
+    <div class="row">
+      <button type="button" id="save-persona">保存人设</button>
+      <button type="button" id="reset-persona" class="ghost">恢复默认</button>
+    </div>
+
+    <h3>长期记忆</h3>
+    <label class="check"><input type="checkbox" id="mem-on"> 启用长期记忆</label>
+    <p class="hint">她每次只看得到最近 20 轮对话。更早的对话每攒够约 8 轮，就会在后台整理成一小段备忘（最多 500 字），以后聊天都会带上。你可以直接修改备忘。</p>
+    <label>她记得的事 <span id="mem-info" class="hint"></span>
+      <textarea id="mem-text" rows="6" placeholder="（暂无）聊得多了，她会自动把较早的对话整理到这里。"></textarea>
+    </label>
+    <div class="row">
+      <button type="button" id="mem-save">保存修改</button>
+      <button type="button" id="mem-now" class="ghost">现在整理</button>
+      <button type="button" id="mem-clear" class="ghost">清空记忆</button>
+      <span id="mem-status" class="hint"></span>
+    </div>
+
+    <h3>外观与行为</h3>
+    <label>角色
+      <select id="character"></select>
+    </label>
+    <label>形象
+      <select id="skin"></select>
+    </label>
+    <label>大小 <span id="scale-val" class="hint"></span>
+      <input id="scale" type="range" min="0.4" max="2.5" step="0.1">
+    </label>
+    <label>腿长（仅全身形象，1.0 = 原画比例） <span id="leg-val" class="hint"></span>
+      <input id="leg" type="range" min="1" max="1.5" step="0.05">
+    </label>
+    <label>动作幅度 <span id="intensity-val" class="hint"></span>
+      <input id="intensity" type="range" min="0.2" max="1.5" step="0.1">
+    </label>
+    <label>气泡停留（秒）
+      <input id="bubble-sec" type="number" min="3" max="60">
+    </label>
+    <label class="check"><input type="checkbox" id="show-input"> 脚下常驻输入框（关掉后双击她才弹出）</label>
+    <label class="check"><input type="checkbox" id="follow"> 视线跟随鼠标</label>
+    <label class="check"><input type="checkbox" id="idle"> 偶尔自言自语</label>
+    <label class="check"><input type="checkbox" id="top"> 总在最前</label>
+    <label class="check"><input type="checkbox" id="autostart"> 开机自动启动</label>
+    <p class="hint">快捷键：Ctrl+Alt+D 呼出聊天框。双击她也可以聊天，单击头会被摸头，按住可以拖动，Ctrl+滚轮缩放，右键打开菜单。</p>
+  </section>
+
+  <section id="tab-about" class="tab">
+    <h3>Claude大小姐桌宠</h3>
+    <p>Live2D 风格的动态立绘桌面宠物：网格变形实现呼吸、转头、头发和裙摆的物理摆动，多套表情和动作，可以连接 Claude 等各种 AI 模型聊天。</p>
+    <h3>署名</h3>
+    <p class="credit">素材：Claude大小姐的日记本（github.com/opsCar/claude-daxiaojie-assets）· 角色设定：ZipZipPipe（胖次狐）· 设定图：lmy414/ai-chan-sheets · CC BY-NC-SA 4.0</p>
+    <p class="hint">本程序和素材仅限非商业用途。这是同人作品，和 Anthropic 官方没有关系；「Claude」是 Anthropic 的商标。</p>
+    <p class="hint" id="about-paths"></p>
+  </section>
+
+  <script src="panel.js"></script>
+</body>
+</html>

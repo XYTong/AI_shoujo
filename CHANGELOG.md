@@ -1,0 +1,32 @@
+# 更新日志
+
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [1.0.0] - 2026-12-13
+
+第一个正式版本。
+
+### 角色
+
+- 四位 AI 娘，右键「角色」切换：**Claude大小姐**、**GPT白龙娘**、**Gemini猫猫**、**Grok雌小鬼**。每位有自己的人设、AI 服务、形象、对话记录和长期记忆。
+- Claude大小姐默认「原设·纹章书」形象：捧书站立，8 个表情，另有掩嘴笑、捧花、读书、挥手、读信。另有「全身」「立绘」「半身」三套形象，100 多张表情和动作。
+- GPT、Gemini、Grok 默认「正面·表情全」形象：设定图的 8 个表情（平静、微笑、闭眼轻笑、惊讶、害羞、鼓腮、认真、委屈）移植到全身立绘上。
+
+### 动起来
+
+- WebGL 网格变形：呼吸、头发和裙摆的弹簧摆动、14 种程序化动作、大长腿。
+- 分层立绘（See-through 拆层）：闲置时头和眼珠跟着鼠标转，前发、五官、后发按前后位置视差移动。
+- 眨眼、说话时口型开合，表情切换交叉淡化。
+
+### AI 对话
+
+- 支持 Claude 订阅（本机 Claude Code，免 API Key）、Anthropic、OpenAI、DeepSeek、通义千问、Kimi、智谱 GLM、Gemini、OpenRouter、Ollama 和任意 OpenAI 兼容接口。
+- AI 回复带表情，桌宠跟着换脸；长期记忆把较早的对话整理成备忘。
+- API Key 用系统加密保存。
+
+### 安装包
+
+- Windows：安装版和免安装版（x64）。
+- Linux：`.deb` 和 `.AppImage`（x86_64）。
+
+[1.0.0]: https://github.com/XYTong/AI_shoujo/releases/tag/v1.0.0

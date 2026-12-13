@@ -1,0 +1,20 @@
+diff --git a/inference/scripts/inference_psd.py b/inference/scripts/inference_psd.py
+index 23fb8a8..537567e 100644
+--- a/inference/scripts/inference_psd.py
++++ b/inference/scripts/inference_psd.py
+@@ -51,6 +51,15 @@ if __name__ == '__main__':
+         apply_layerdiff(srcp, args.repo_id_layerdiff, save_dir=args.save_dir, seed=args.seed, vae_ckpt=args.vae_ckpt, unet_ckpt=args.unet_ckpt, \
+             resolution=args.resolution, disable_progressbar=args.disable_progressbar, num_inference_steps=args.inference_steps, group_offload=args.group_offload)
+ 
++        if args.group_offload:
++            # 低显存模式：先把 layerdiff 的模型整个放掉再加载深度模型，降低显存峰值。
++            # 显存一旦溢出到共享内存会慢几十倍（另开游戏等占显存的程序时最容易发生）。
++            # 代价是多张图时每张都要重新加载 layerdiff（几十秒），逐张跑（run_each.py）时没有影响。
++            import gc
++            inference_utils.layerdiff_pipeline = None
++            gc.collect()
++            torch.cuda.empty_cache()
++
+         print('running marigold...')
+         apply_marigold(srcp, args.repo_id_depth, save_dir=args.save_dir, seed=args.seed, disable_progressbar=args.disable_progressbar, \
+             resolution=args.resolution_depth, num_inference_steps=args.inference_steps_depth, group_offload=args.group_offload)

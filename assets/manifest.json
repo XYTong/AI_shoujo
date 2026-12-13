@@ -1,0 +1,4317 @@
+{
+ "emotions": {
+  "neutral": "平静",
+  "smile": "微笑",
+  "happy": "开心",
+  "laugh": "大笑",
+  "gentle": "温柔",
+  "blush": "害羞",
+  "love": "心动",
+  "pout": "鼓脸",
+  "angry": "生气",
+  "sad": "难过",
+  "cry": "哭泣",
+  "teary": "感动",
+  "surprised": "惊讶",
+  "shocked": "震惊",
+  "thinking": "思考",
+  "confused": "疑惑",
+  "smug": "得意",
+  "ojou": "大小姐笑",
+  "sleepy": "困倦",
+  "wink": "眨眼",
+  "idea": "灵光一闪",
+  "nervous": "紧张",
+  "determined": "认真",
+  "tsundere": "傲娇",
+  "shush": "嘘",
+  "dark": "黑化微笑",
+  "exasperated": "无奈"
+ },
+ "skins": {
+  "full": {
+   "character": "claude",
+   "name": "全身",
+   "size": [
+    1024,
+    1536
+   ],
+   "images": {
+    "1_greet": "full/1_greet.webp",
+    "2_explain": "full/2_explain.webp",
+    "3_wave": "full/3_wave.webp",
+    "4_flustered": "full/4_flustered.webp",
+    "5_signoff": "full/5_signoff.webp",
+    "angry": "full/angry.webp",
+    "back_view": "full/back_view.webp",
+    "blank_sign": "full/blank_sign.webp",
+    "blow_kiss": "full/blow_kiss.webp",
+    "book_stack": "full/book_stack.webp",
+    "bow": "full/bow.webp",
+    "bow_apology": "full/bow_apology.webp",
+    "bow_stage_end": "full/bow_stage_end.webp",
+    "bubble_tea": "full/bubble_tea.webp",
+    "camera": "full/camera.webp",
+    "catch_falling": "full/catch_falling.webp",
+    "cheer_jump": "full/cheer_jump.webp",
+    "chess": "full/chess.webp",
+    "clap": "full/clap.webp",
+    "clipboard": "full/clipboard.webp",
+    "conductor": "full/conductor.webp",
+    "confetti": "full/confetti.webp",
+    "count_fingers": "full/count_fingers.webp",
+    "cross_arms_no": "full/cross_arms_no.webp",
+    "crouch_peace": "full/crouch_peace.webp",
+    "dance": "full/dance.webp",
+    "detective_coat": "full/detective_coat.webp",
+    "dizzy": "full/dizzy.webp",
+    "facepalm": "full/facepalm.webp",
+    "fan_summer": "full/fan_summer.webp",
+    "finger_gun": "full/finger_gun.webp",
+    "finger_heart": "full/finger_heart.webp",
+    "fist_pump": "full/fist_pump.webp",
+    "flowers": "full/flowers.webp",
+    "game_controller": "full/game_controller.webp",
+    "gift": "full/gift.webp",
+    "giggle": "full/giggle.webp",
+    "glasses_push": "full/glasses_push.webp",
+    "hair_flip": "full/hair_flip.webp",
+    "hand_on_heart_vow": "full/hand_on_heart_vow.webp",
+    "hand_raise": "full/hand_raise.webp",
+    "hands_behind_smile": "full/hands_behind_smile.webp",
+    "hands_on_cheeks": "full/hands_on_cheeks.webp",
+    "happy_tears": "full/happy_tears.webp",
+    "headphones": "full/headphones.webp",
+    "heart_big_arms": "full/heart_big_arms.webp",
+    "heart_hands": "full/heart_hands.webp",
+    "hmph_tsundere": "full/hmph_tsundere.webp",
+    "hold_cake": "full/hold_cake.webp",
+    "hold_cat": "full/hold_cat.webp",
+    "hold_teapot": "full/hold_teapot.webp",
+    "hug_notebook_smile": "full/hug_notebook_smile.webp",
+    "hug_plush_whale": "full/hug_plush_whale.webp",
+    "kick_back": "full/kick_back.webp",
+    "lantern_night": "full/lantern_night.webp",
+    "laptop": "full/laptop.webp",
+    "lean_forward_curious": "full/lean_forward_curious.webp",
+    "lean_wall": "full/lean_wall.webp",
+    "letter": "full/letter.webp",
+    "listen": "full/listen.webp",
+    "look_back": "full/look_back.webp",
+    "magic_wand": "full/magic_wand.webp",
+    "magnifier": "full/magnifier.webp",
+    "microphone": "full/microphone.webp",
+    "offer_hand": "full/offer_hand.webp",
+    "ojou_laugh": "full/ojou_laugh.webp",
+    "ok_sign": "full/ok_sign.webp",
+    "paintbrush": "full/paintbrush.webp",
+    "peace_sign": "full/peace_sign.webp",
+    "peek": "full/peek.webp",
+    "phone": "full/phone.webp",
+    "point_left": "full/point_left.webp",
+    "point_right": "full/point_right.webp",
+    "point_viewer": "full/point_viewer.webp",
+    "pointer_stick": "full/pointer_stick.webp",
+    "pout": "full/pout.webp",
+    "pray_please": "full/pray_please.webp",
+    "present": "full/present.webp",
+    "push_glasses_off": "full/push_glasses_off.webp",
+    "read_book": "full/read_book.webp",
+    "rose": "full/rose.webp",
+    "run": "full/run.webp",
+    "sad": "full/sad.webp",
+    "salute": "full/salute.webp",
+    "scarf_winter": "full/scarf_winter.webp",
+    "selfie": "full/selfie.webp",
+    "shocked_back": "full/shocked_back.webp",
+    "shrug": "full/shrug.webp",
+    "shrug_smug": "full/shrug_smug.webp",
+    "shush": "full/shush.webp",
+    "shy_fidget": "full/shy_fidget.webp",
+    "side_profile": "full/side_profile.webp",
+    "sing": "full/sing.webp",
+    "skirt_spin_curtsy": "full/skirt_spin_curtsy.webp",
+    "sleepy": "full/sleepy.webp",
+    "smug": "full/smug.webp",
+    "stretch": "full/stretch.webp",
+    "surprised": "full/surprised.webp",
+    "sweep_bow_host": "full/sweep_bow_host.webp",
+    "sword_salute": "full/sword_salute.webp",
+    "teacup": "full/teacup.webp",
+    "think": "full/think.webp",
+    "thumbs_up": "full/thumbs_up.webp",
+    "tiptoe_sneak": "full/tiptoe_sneak.webp",
+    "trip": "full/trip.webp",
+    "twirl": "full/twirl.webp",
+    "umbrella": "full/umbrella.webp",
+    "victory_jump": "full/victory_jump.webp",
+    "violin": "full/violin.webp",
+    "walk_left": "full/walk_left.webp",
+    "walk_right": "full/walk_right.webp",
+    "wave_both": "full/wave_both.webp",
+    "wave_bye": "full/wave_bye.webp",
+    "wave_handkerchief": "full/wave_handkerchief.webp",
+    "whisper": "full/whisper.webp",
+    "write_notes": "full/write_notes.webp",
+    "yawn": "full/yawn.webp"
+   },
+   "emotions": {
+    "neutral": "hands_behind_smile",
+    "smile": "hands_behind_smile",
+    "happy": "cheer_jump",
+    "laugh": "giggle",
+    "gentle": "hand_on_heart_vow",
+    "blush": "shy_fidget",
+    "love": "heart_hands",
+    "pout": "pout",
+    "angry": "angry",
+    "sad": "sad",
+    "teary": "happy_tears",
+    "surprised": "surprised",
+    "shocked": "shocked_back",
+    "thinking": "think",
+    "confused": "shrug",
+    "smug": "smug",
+    "ojou": "ojou_laugh",
+    "sleepy": "sleepy",
+    "wink": "blow_kiss",
+    "idea": "hand_raise",
+    "nervous": "4_flustered",
+    "determined": "fist_pump",
+    "tsundere": "hmph_tsundere",
+    "shush": "shush",
+    "exasperated": "facepalm"
+   },
+   "specials": [
+    {
+     "id": "1_greet",
+     "label": "打招呼"
+    },
+    {
+     "id": "2_explain",
+     "label": "讲解"
+    },
+    {
+     "id": "3_wave",
+     "label": "挥手"
+    },
+    {
+     "id": "5_signoff",
+     "label": "下播"
+    },
+    {
+     "id": "back_view",
+     "label": "背影"
+    },
+    {
+     "id": "blank_sign",
+     "label": "举牌"
+    },
+    {
+     "id": "book_stack",
+     "label": "抱书"
+    },
+    {
+     "id": "bow",
+     "label": "鞠躬"
+    },
+    {
+     "id": "bow_apology",
+     "label": "道歉"
+    },
+    {
+     "id": "bow_stage_end",
+     "label": "谢幕"
+    },
+    {
+     "id": "bubble_tea",
+     "label": "奶茶"
+    },
+    {
+     "id": "camera",
+     "label": "相机"
+    },
+    {
+     "id": "catch_falling",
+     "label": "接住"
+    },
+    {
+     "id": "chess",
+     "label": "下棋"
+    },
+    {
+     "id": "clap",
+     "label": "鼓掌"
+    },
+    {
+     "id": "clipboard",
+     "label": "记录板"
+    },
+    {
+     "id": "conductor",
+     "label": "指挥"
+    },
+    {
+     "id": "confetti",
+     "label": "撒彩纸"
+    },
+    {
+     "id": "count_fingers",
+     "label": "数手指"
+    },
+    {
+     "id": "cross_arms_no",
+     "label": "双手叉"
+    },
+    {
+     "id": "crouch_peace",
+     "label": "蹲下比耶"
+    },
+    {
+     "id": "dance",
+     "label": "跳舞"
+    },
+    {
+     "id": "detective_coat",
+     "label": "侦探"
+    },
+    {
+     "id": "dizzy",
+     "label": "头晕"
+    },
+    {
+     "id": "fan_summer",
+     "label": "扇扇子"
+    },
+    {
+     "id": "finger_gun",
+     "label": "手枪"
+    },
+    {
+     "id": "finger_heart",
+     "label": "比心"
+    },
+    {
+     "id": "flowers",
+     "label": "花束"
+    },
+    {
+     "id": "game_controller",
+     "label": "打游戏"
+    },
+    {
+     "id": "gift",
+     "label": "礼物"
+    },
+    {
+     "id": "glasses_push",
+     "label": "推眼镜"
+    },
+    {
+     "id": "hair_flip",
+     "label": "撩头发"
+    },
+    {
+     "id": "hands_on_cheeks",
+     "label": "捧脸"
+    },
+    {
+     "id": "headphones",
+     "label": "耳机"
+    },
+    {
+     "id": "heart_big_arms",
+     "label": "大比心"
+    },
+    {
+     "id": "hold_cake",
+     "label": "捧蛋糕"
+    },
+    {
+     "id": "hold_cat",
+     "label": "抱猫"
+    },
+    {
+     "id": "hold_teapot",
+     "label": "茶壶"
+    },
+    {
+     "id": "hug_notebook_smile",
+     "label": "抱笔记本"
+    },
+    {
+     "id": "hug_plush_whale",
+     "label": "抱鲸鱼"
+    },
+    {
+     "id": "kick_back",
+     "label": "后踢腿"
+    },
+    {
+     "id": "lantern_night",
+     "label": "提灯"
+    },
+    {
+     "id": "laptop",
+     "label": "笔记本电脑"
+    },
+    {
+     "id": "lean_forward_curious",
+     "label": "好奇前倾"
+    },
+    {
+     "id": "lean_wall",
+     "label": "靠墙"
+    },
+    {
+     "id": "letter",
+     "label": "写信"
+    },
+    {
+     "id": "listen",
+     "label": "倾听"
+    },
+    {
+     "id": "look_back",
+     "label": "回眸"
+    },
+    {
+     "id": "magic_wand",
+     "label": "魔杖"
+    },
+    {
+     "id": "magnifier",
+     "label": "放大镜"
+    },
+    {
+     "id": "microphone",
+     "label": "麦克风"
+    },
+    {
+     "id": "offer_hand",
+     "label": "伸手"
+    },
+    {
+     "id": "ok_sign",
+     "label": "OK"
+    },
+    {
+     "id": "paintbrush",
+     "label": "画笔"
+    },
+    {
+     "id": "peace_sign",
+     "label": "比耶"
+    },
+    {
+     "id": "peek",
+     "label": "偷看"
+    },
+    {
+     "id": "phone",
+     "label": "手机"
+    },
+    {
+     "id": "point_left",
+     "label": "指左"
+    },
+    {
+     "id": "point_right",
+     "label": "指右"
+    },
+    {
+     "id": "point_viewer",
+     "label": "指向你"
+    },
+    {
+     "id": "pointer_stick",
+     "label": "教鞭"
+    },
+    {
+     "id": "pray_please",
+     "label": "拜托"
+    },
+    {
+     "id": "present",
+     "label": "展示"
+    },
+    {
+     "id": "push_glasses_off",
+     "label": "摘眼镜"
+    },
+    {
+     "id": "read_book",
+     "label": "读书"
+    },
+    {
+     "id": "rose",
+     "label": "玫瑰"
+    },
+    {
+     "id": "run",
+     "label": "奔跑"
+    },
+    {
+     "id": "salute",
+     "label": "敬礼"
+    },
+    {
+     "id": "scarf_winter",
+     "label": "围巾"
+    },
+    {
+     "id": "selfie",
+     "label": "自拍"
+    },
+    {
+     "id": "shrug_smug",
+     "label": "得意耸肩"
+    },
+    {
+     "id": "side_profile",
+     "label": "侧身"
+    },
+    {
+     "id": "sing",
+     "label": "唱歌"
+    },
+    {
+     "id": "skirt_spin_curtsy",
+     "label": "转圈提裙"
+    },
+    {
+     "id": "stretch",
+     "label": "伸懒腰"
+    },
+    {
+     "id": "sweep_bow_host",
+     "label": "主持鞠躬"
+    },
+    {
+     "id": "sword_salute",
+     "label": "剑礼"
+    },
+    {
+     "id": "teacup",
+     "label": "红茶"
+    },
+    {
+     "id": "thumbs_up",
+     "label": "点赞"
+    },
+    {
+     "id": "tiptoe_sneak",
+     "label": "蹑手蹑脚"
+    },
+    {
+     "id": "trip",
+     "label": "绊倒"
+    },
+    {
+     "id": "twirl",
+     "label": "转圈"
+    },
+    {
+     "id": "umbrella",
+     "label": "撑伞"
+    },
+    {
+     "id": "victory_jump",
+     "label": "胜利跳"
+    },
+    {
+     "id": "violin",
+     "label": "小提琴"
+    },
+    {
+     "id": "walk_left",
+     "label": "向左走"
+    },
+    {
+     "id": "walk_right",
+     "label": "向右走"
+    },
+    {
+     "id": "wave_both",
+     "label": "双手挥"
+    },
+    {
+     "id": "wave_bye",
+     "label": "挥手再见"
+    },
+    {
+     "id": "wave_handkerchief",
+     "label": "挥手帕"
+    },
+    {
+     "id": "whisper",
+     "label": "悄悄话"
+    },
+    {
+     "id": "write_notes",
+     "label": "做笔记"
+    },
+    {
+     "id": "yawn",
+     "label": "打哈欠"
+    }
+   ],
+   "rig": {
+    "neck": [
+     0.49,
+     0.15
+    ],
+    "face": [
+     0.49,
+     0.1
+    ],
+    "headRadius": 0.075,
+    "hairFrom": 0.1,
+    "skirtFrom": 0.45,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "1_greet": {
+     "blink": "full/1_greet__blink.webp",
+     "mouth": "full/1_greet__mouth.webp"
+    },
+    "angry": {
+     "blink": "full/angry__blink.webp",
+     "mouth": "full/angry__mouth.webp"
+    },
+    "blow_kiss": {
+     "mouth": "full/blow_kiss__mouth.webp"
+    },
+    "fist_pump": {
+     "blink": "full/fist_pump__blink.webp",
+     "mouth": "full/fist_pump__mouth.webp"
+    },
+    "hand_on_heart_vow": {
+     "blink": "full/hand_on_heart_vow__blink.webp",
+     "mouth": "full/hand_on_heart_vow__mouth.webp"
+    },
+    "hand_raise": {
+     "blink": "full/hand_raise__blink.webp"
+    },
+    "hands_behind_smile": {
+     "blink": "full/hands_behind_smile__blink.webp",
+     "mouth": "full/hands_behind_smile__mouth.webp"
+    },
+    "heart_hands": {
+     "blink": "full/heart_hands__blink.webp",
+     "mouth": "full/heart_hands__mouth.webp"
+    },
+    "hmph_tsundere": {
+     "blink": "full/hmph_tsundere__blink.webp"
+    },
+    "pout": {
+     "blink": "full/pout__blink.webp"
+    },
+    "sad": {
+     "blink": "full/sad__blink.webp",
+     "mouth": "full/sad__mouth.webp"
+    },
+    "shrug": {
+     "blink": "full/shrug__blink.webp",
+     "mouth": "full/shrug__mouth.webp"
+    },
+    "shy_fidget": {
+     "blink": "full/shy_fidget__blink.webp"
+    },
+    "smug": {
+     "blink": "full/smug__blink.webp",
+     "mouth": "full/smug__mouth.webp"
+    },
+    "think": {
+     "blink": "full/think__blink.webp"
+    }
+   },
+   "baseWidth": 400,
+   "legs": {
+    "1_greet": [
+     0.752,
+     0.9421
+    ],
+    "2_explain": [
+     0.7402,
+     0.9368
+    ],
+    "3_wave": [
+     0.75,
+     0.9401
+    ],
+    "4_flustered": [
+     0.765,
+     0.9316
+    ],
+    "5_signoff": [
+     0.7598,
+     0.946
+    ],
+    "angry": [
+     0.7409,
+     0.9473
+    ],
+    "back_view": [
+     0.7539,
+     0.8906
+    ],
+    "blank_sign": [
+     0.7585,
+     0.9473
+    ],
+    "blow_kiss": [
+     0.748,
+     0.9362
+    ],
+    "book_stack": [
+     0.7845,
+     0.929
+    ],
+    "bow": [
+     0.7741,
+     0.9466
+    ],
+    "bow_apology": [
+     0.7656,
+     0.9453
+    ],
+    "bow_stage_end": [
+     0.7487,
+     0.9388
+    ],
+    "bubble_tea": [
+     0.7428,
+     0.9342
+    ],
+    "camera": [
+     0.7487,
+     0.9414
+    ],
+    "catch_falling": [
+     0.7663,
+     0.9538
+    ],
+    "chess": [
+     0.7585,
+     0.9375
+    ],
+    "clap": [
+     0.7585,
+     0.944
+    ],
+    "clipboard": [
+     0.7422,
+     0.9375
+    ],
+    "conductor": [
+     0.765,
+     0.9395
+    ],
+    "confetti": [
+     0.7598,
+     0.9362
+    ],
+    "count_fingers": [
+     0.7448,
+     0.9362
+    ],
+    "cross_arms_no": [
+     0.7604,
+     0.9421
+    ],
+    "dance": [
+     0.735,
+     0.946
+    ],
+    "detective_coat": [
+     0.7467,
+     0.9382
+    ],
+    "dizzy": [
+     0.7812,
+     0.9362
+    ],
+    "facepalm": [
+     0.7513,
+     0.9336
+    ],
+    "fan_summer": [
+     0.7415,
+     0.9329
+    ],
+    "finger_gun": [
+     0.7454,
+     0.9264
+    ],
+    "finger_heart": [
+     0.7422,
+     0.9329
+    ],
+    "fist_pump": [
+     0.7474,
+     0.9388
+    ],
+    "flowers": [
+     0.7461,
+     0.9349
+    ],
+    "game_controller": [
+     0.7585,
+     0.9303
+    ],
+    "gift": [
+     0.7493,
+     0.9421
+    ],
+    "giggle": [
+     0.7461,
+     0.944
+    ],
+    "glasses_push": [
+     0.7415,
+     0.9342
+    ],
+    "hair_flip": [
+     0.7422,
+     0.9421
+    ],
+    "hand_on_heart_vow": [
+     0.7435,
+     0.9375
+    ],
+    "hand_raise": [
+     0.7832,
+     0.9564
+    ],
+    "hands_behind_smile": [
+     0.7415,
+     0.9362
+    ],
+    "hands_on_cheeks": [
+     0.7448,
+     0.9277
+    ],
+    "happy_tears": [
+     0.7467,
+     0.9375
+    ],
+    "headphones": [
+     0.7344,
+     0.9453
+    ],
+    "heart_big_arms": [
+     0.7454,
+     0.9388
+    ],
+    "heart_hands": [
+     0.7435,
+     0.9362
+    ],
+    "hmph_tsundere": [
+     0.7604,
+     0.9466
+    ],
+    "hold_cake": [
+     0.7669,
+     0.9388
+    ],
+    "hold_cat": [
+     0.7533,
+     0.9349
+    ],
+    "hold_teapot": [
+     0.7572,
+     0.9355
+    ],
+    "hug_notebook_smile": [
+     0.7624,
+     0.931
+    ],
+    "hug_plush_whale": [
+     0.7767,
+     0.9342
+    ],
+    "kick_back": [
+     0.7233,
+     0.9518
+    ],
+    "lantern_night": [
+     0.7428,
+     0.9362
+    ],
+    "laptop": [
+     0.7428,
+     0.9349
+    ],
+    "lean_forward_curious": [
+     0.748,
+     0.9408
+    ],
+    "lean_wall": [
+     0.7389,
+     0.9251
+    ],
+    "letter": [
+     0.7559,
+     0.9355
+    ],
+    "listen": [
+     0.7454,
+     0.9453
+    ],
+    "look_back": [
+     0.7552,
+     0.9095
+    ],
+    "magic_wand": [
+     0.7376,
+     0.9401
+    ],
+    "magnifier": [
+     0.735,
+     0.9492
+    ],
+    "microphone": [
+     0.737,
+     0.9362
+    ],
+    "offer_hand": [
+     0.7422,
+     0.9329
+    ],
+    "ojou_laugh": [
+     0.7611,
+     0.9427
+    ],
+    "ok_sign": [
+     0.7467,
+     0.9355
+    ],
+    "paintbrush": [
+     0.7454,
+     0.9368
+    ],
+    "peace_sign": [
+     0.7526,
+     0.9492
+    ],
+    "peek": [
+     0.7305,
+     0.9349
+    ],
+    "phone": [
+     0.7396,
+     0.9355
+    ],
+    "point_left": [
+     0.7604,
+     0.9421
+    ],
+    "point_right": [
+     0.7585,
+     0.9284
+    ],
+    "point_viewer": [
+     0.7611,
+     0.9427
+    ],
+    "pointer_stick": [
+     0.7402,
+     0.9362
+    ],
+    "pout": [
+     0.7526,
+     0.944
+    ],
+    "pray_please": [
+     0.7656,
+     0.9395
+    ],
+    "present": [
+     0.7409,
+     0.9362
+    ],
+    "push_glasses_off": [
+     0.7578,
+     0.9382
+    ],
+    "read_book": [
+     0.7441,
+     0.9368
+    ],
+    "rose": [
+     0.7513,
+     0.9427
+    ],
+    "run": [
+     0.7611,
+     0.9414
+    ],
+    "sad": [
+     0.7572,
+     0.9479
+    ],
+    "salute": [
+     0.7383,
+     0.9355
+    ],
+    "scarf_winter": [
+     0.7507,
+     0.9408
+    ],
+    "selfie": [
+     0.7591,
+     0.9375
+    ],
+    "shocked_back": [
+     0.7552,
+     0.9473
+    ],
+    "shrug": [
+     0.7552,
+     0.9414
+    ],
+    "shrug_smug": [
+     0.7467,
+     0.9362
+    ],
+    "shush": [
+     0.7637,
+     0.944
+    ],
+    "shy_fidget": [
+     0.7578,
+     0.944
+    ],
+    "side_profile": [
+     0.7741,
+     0.9401
+    ],
+    "sing": [
+     0.7415,
+     0.9355
+    ],
+    "skirt_spin_curtsy": [
+     0.7526,
+     0.9342
+    ],
+    "sleepy": [
+     0.7526,
+     0.9414
+    ],
+    "smug": [
+     0.7467,
+     0.9368
+    ],
+    "stretch": [
+     0.7923,
+     0.9518
+    ],
+    "surprised": [
+     0.7507,
+     0.9349
+    ],
+    "sweep_bow_host": [
+     0.7461,
+     0.9453
+    ],
+    "sword_salute": [
+     0.7708,
+     0.9479
+    ],
+    "teacup": [
+     0.7467,
+     0.9362
+    ],
+    "think": [
+     0.7428,
+     0.9362
+    ],
+    "thumbs_up": [
+     0.765,
+     0.9427
+    ],
+    "tiptoe_sneak": [
+     0.791,
+     0.9466
+    ],
+    "trip": [
+     0.7604,
+     0.9395
+    ],
+    "twirl": [
+     0.7181,
+     0.9453
+    ],
+    "umbrella": [
+     0.7695,
+     0.9447
+    ],
+    "violin": [
+     0.7454,
+     0.9414
+    ],
+    "walk_left": [
+     0.7799,
+     0.9284
+    ],
+    "walk_right": [
+     0.7773,
+     0.9225
+    ],
+    "wave_both": [
+     0.7682,
+     0.9531
+    ],
+    "wave_bye": [
+     0.75,
+     0.9362
+    ],
+    "wave_handkerchief": [
+     0.7604,
+     0.9427
+    ],
+    "whisper": [
+     0.7526,
+     0.9447
+    ],
+    "write_notes": [
+     0.7422,
+     0.9349
+    ],
+    "yawn": [
+     0.75,
+     0.9408
+    ]
+   },
+   "layered": {
+    "hands_behind_smile": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/full/hands_behind_smile/back_hair.webp",
+       "rect": [
+        0.09277,
+        0.00065,
+        0.91406,
+        0.49154
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/full/hands_behind_smile/headwear.webp",
+       "rect": [
+        0.3291,
+        0.01953,
+        0.64941,
+        0.18945
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/full/hands_behind_smile/handwear.webp",
+       "rect": [
+        0.35645,
+        0.17839,
+        0.69141,
+        0.57682
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/full/hands_behind_smile/legwear.webp",
+       "rect": [
+        0.38574,
+        0.44076,
+        0.61621,
+        0.88607
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/full/hands_behind_smile/footwear.webp",
+       "rect": [
+        0.4043,
+        0.85417,
+        0.62695,
+        0.98893
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/full/hands_behind_smile/bottomwear.webp",
+       "rect": [
+        0.08398,
+        0.34701,
+        0.9209,
+        0.74154
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/full/hands_behind_smile/neck.webp",
+       "rect": [
+        0.4873,
+        0.11654,
+        0.56055,
+        0.1875
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/full/hands_behind_smile/topwear.webp",
+       "rect": [
+        0.40137,
+        0.15625,
+        0.65723,
+        0.375
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "earwear",
+       "file": "layers/full/hands_behind_smile/earwear.webp",
+       "rect": [
+        0.56543,
+        0.10807,
+        0.58105,
+        0.13346
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/full/hands_behind_smile/ears.webp",
+       "rect": [
+        0.55273,
+        0.08138,
+        0.58691,
+        0.11654
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/full/hands_behind_smile/face.webp",
+       "rect": [
+        0.39355,
+        0.05143,
+        0.55371,
+        0.16406
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/full/hands_behind_smile/nose.webp",
+       "rect": [
+        0.46777,
+        0.1237,
+        0.47656,
+        0.13411
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/full/hands_behind_smile/mouth.webp",
+       "rect": [
+        0.47949,
+        0.13477,
+        0.50684,
+        0.14714
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/full/hands_behind_smile/eyewhite.webp",
+       "rect": [
+        0.41699,
+        0.09049,
+        0.5332,
+        0.13346
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/full/hands_behind_smile/irides.webp",
+       "rect": [
+        0.42578,
+        0.09049,
+        0.52734,
+        0.13216
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/full/hands_behind_smile/eyelash.webp",
+       "rect": [
+        0.40039,
+        0.08464,
+        0.54102,
+        0.13477
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/full/hands_behind_smile/eyebrow.webp",
+       "rect": [
+        0.39746,
+        0.07617,
+        0.53125,
+        0.11849
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/full/hands_behind_smile/blink.webp",
+       "rect": [
+        0.39844,
+        0.07357,
+        0.55762,
+        0.14779
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/full/hands_behind_smile/mouth_open.webp",
+       "rect": [
+        0.47461,
+        0.1276,
+        0.52246,
+        0.1543
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/full/hands_behind_smile/front_hair.webp",
+       "rect": [
+        0.32129,
+        0.01302,
+        0.67188,
+        0.3138
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00697,
+      0.0043
+     ]
+    }
+   }
+  },
+  "stand": {
+   "character": "claude",
+   "name": "立绘",
+   "size": [
+    640,
+    960
+   ],
+   "images": {
+    "blush": "stand/blush.webp",
+    "gentle": "stand/gentle.webp",
+    "happy": "stand/happy.webp",
+    "neutral": "stand/neutral.webp",
+    "ojou": "stand/ojou.webp",
+    "pout": "stand/pout.webp",
+    "sad": "stand/sad.webp",
+    "shocked": "stand/shocked.webp",
+    "smile": "stand/smile.webp",
+    "smug": "stand/smug.webp",
+    "surprised": "stand/surprised.webp",
+    "thinking": "stand/thinking.webp",
+    "dark_smile": "stand/dark_smile.webp",
+    "teary": "stand/teary.webp"
+   },
+   "emotions": {
+    "neutral": "neutral",
+    "smile": "smile",
+    "happy": "happy",
+    "gentle": "gentle",
+    "blush": "blush",
+    "pout": "pout",
+    "sad": "sad",
+    "teary": "teary",
+    "surprised": "surprised",
+    "shocked": "shocked",
+    "thinking": "thinking",
+    "smug": "smug",
+    "ojou": "ojou",
+    "dark": "dark_smile"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.48,
+     0.25
+    ],
+    "face": [
+     0.47,
+     0.16
+    ],
+    "headRadius": 0.15,
+    "hairFrom": 0.12,
+    "skirtFrom": 0.62,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "neutral": {
+     "blink": "stand/neutral__blink.webp",
+     "mouth": "stand/neutral__mouth.webp"
+    },
+    "pout": {
+     "blink": "stand/pout__blink.webp"
+    },
+    "sad": {
+     "blink": "stand/sad__blink.webp",
+     "mouth": "stand/sad__mouth.webp"
+    },
+    "smile": {
+     "blink": "stand/smile__blink.webp",
+     "mouth": "stand/smile__mouth.webp"
+    },
+    "smug": {
+     "blink": "stand/smug__blink.webp",
+     "mouth": "stand/smug__mouth.webp"
+    },
+    "thinking": {
+     "blink": "stand/thinking__blink.webp"
+    },
+    "teary": {
+     "blink": "stand/teary__blink.webp",
+     "mouth": "stand/teary__mouth.webp"
+    }
+   }
+  },
+  "bust": {
+   "character": "claude",
+   "name": "半身",
+   "size": [
+    720,
+    720
+   ],
+   "images": {
+    "angry": "bust/angry.webp",
+    "annoyed": "bust/annoyed.webp",
+    "blush_shy": "bust/blush_shy.webp",
+    "confused": "bust/confused.webp",
+    "crying": "bust/crying.webp",
+    "deadpan": "bust/deadpan.webp",
+    "determined": "bust/determined.webp",
+    "flustered": "bust/flustered.webp",
+    "gentle_thanks": "bust/gentle_thanks.webp",
+    "giggle": "bust/giggle.webp",
+    "grin": "bust/grin.webp",
+    "happy_tears": "bust/happy_tears.webp",
+    "idea": "bust/idea.webp",
+    "laugh": "bust/laugh.webp",
+    "love": "bust/love.webp",
+    "nervous": "bust/nervous.webp",
+    "neutral": "bust/neutral.webp",
+    "ojou_laugh": "bust/ojou_laugh.webp",
+    "pout": "bust/pout.webp",
+    "sad": "bust/sad.webp",
+    "shocked": "bust/shocked.webp",
+    "shush": "bust/shush.webp",
+    "sleepy": "bust/sleepy.webp",
+    "smile": "bust/smile.webp",
+    "smug": "bust/smug.webp",
+    "sparkle": "bust/sparkle.webp",
+    "surprised": "bust/surprised.webp",
+    "talking": "bust/talking.webp",
+    "thinking": "bust/thinking.webp",
+    "tsundere": "bust/tsundere.webp",
+    "whisper": "bust/whisper.webp",
+    "wink": "bust/wink.webp"
+   },
+   "emotions": {
+    "neutral": "neutral",
+    "smile": "smile",
+    "happy": "grin",
+    "laugh": "laugh",
+    "gentle": "gentle_thanks",
+    "blush": "blush_shy",
+    "love": "love",
+    "pout": "pout",
+    "angry": "angry",
+    "sad": "sad",
+    "cry": "crying",
+    "teary": "happy_tears",
+    "surprised": "surprised",
+    "shocked": "shocked",
+    "thinking": "thinking",
+    "confused": "confused",
+    "smug": "smug",
+    "ojou": "ojou_laugh",
+    "sleepy": "sleepy",
+    "wink": "wink",
+    "idea": "idea",
+    "nervous": "nervous",
+    "determined": "determined",
+    "tsundere": "tsundere",
+    "shush": "shush",
+    "exasperated": "annoyed"
+   },
+   "specials": [
+    {
+     "id": "deadpan",
+     "label": "deadpan"
+    },
+    {
+     "id": "flustered",
+     "label": "flustered"
+    },
+    {
+     "id": "giggle",
+     "label": "giggle"
+    },
+    {
+     "id": "sparkle",
+     "label": "sparkle"
+    },
+    {
+     "id": "talking",
+     "label": "talking"
+    },
+    {
+     "id": "whisper",
+     "label": "悄悄话"
+    }
+   ],
+   "rig": {
+    "neck": [
+     0.45,
+     0.56
+    ],
+    "face": [
+     0.42,
+     0.38
+    ],
+    "headRadius": 0.2,
+    "hairFrom": 0.25,
+    "skirtFrom": 2.0,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {}
+  },
+  "claude_noble": {
+   "character": "claude",
+   "name": "原设·纹章书",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "book_calm": "claude_noble/book_calm.webp",
+    "book_smile": "claude_noble/book_smile.webp",
+    "book_closed_smile": "claude_noble/book_closed_smile.webp",
+    "book_surprised": "claude_noble/book_surprised.webp",
+    "book_shy": "claude_noble/book_shy.webp",
+    "book_puff": "claude_noble/book_puff.webp",
+    "book_serious": "claude_noble/book_serious.webp",
+    "book_aggrieved": "claude_noble/book_aggrieved.webp",
+    "hand_laugh": "claude_noble/hand_laugh.webp",
+    "read_book": "claude_noble/read_book.webp",
+    "wave": "claude_noble/wave.webp",
+    "flowers_blush": "claude_noble/flowers_blush.webp",
+    "letter_surprised": "claude_noble/letter_surprised.webp"
+   },
+   "emotions": {
+    "neutral": "book_calm",
+    "smile": "book_smile",
+    "gentle": "book_smile",
+    "happy": "book_closed_smile",
+    "laugh": "hand_laugh",
+    "ojou": "hand_laugh",
+    "surprised": "book_surprised",
+    "blush": "book_shy",
+    "love": "flowers_blush",
+    "pout": "book_puff",
+    "tsundere": "book_puff",
+    "determined": "book_serious",
+    "sad": "book_aggrieved"
+   },
+   "specials": [
+    {
+     "id": "read_book",
+     "label": "读书"
+    },
+    {
+     "id": "wave",
+     "label": "挥手"
+    },
+    {
+     "id": "letter_surprised",
+     "label": "读信"
+    }
+   ],
+   "rig": {
+    "neck": [
+     0.5062,
+     0.1517
+    ],
+    "face": [
+     0.4996,
+     0.1007
+    ],
+    "headRadius": 0.0739,
+    "hairFrom": 0.0807,
+    "skirtFrom": 0.4,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "book_calm": {
+     "blink": "claude_noble/_blink.webp",
+     "mouth": "claude_noble/_mouth.webp"
+    },
+    "book_smile": {
+     "blink": "claude_noble/_blink.webp",
+     "mouth": "claude_noble/_mouth.webp"
+    },
+    "book_closed_smile": {
+     "mouth": "claude_noble/_mouth.webp"
+    },
+    "book_surprised": {
+     "blink": "claude_noble/_blink.webp"
+    },
+    "book_shy": {
+     "blink": "claude_noble/_blink.webp",
+     "mouth": "claude_noble/_mouth.webp"
+    },
+    "book_puff": {
+     "blink": "claude_noble/_blink.webp"
+    },
+    "book_serious": {
+     "blink": "claude_noble/_blink.webp",
+     "mouth": "claude_noble/_mouth.webp"
+    },
+    "book_aggrieved": {
+     "blink": "claude_noble/_blink.webp",
+     "mouth": "claude_noble/_mouth.webp"
+    }
+   },
+   "baseWidth": 340,
+   "layered": {
+    "book_calm": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/claude_noble/book_calm/back_hair.webp",
+       "rect": [
+        0.04803,
+        0.0,
+        0.91035,
+        0.59738
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/claude_noble/book_calm/footwear.webp",
+       "rect": [
+        0.39274,
+        0.88386,
+        0.5667,
+        1.0
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/claude_noble/book_calm/bottomwear.webp",
+       "rect": [
+        0.01174,
+        0.32102,
+        0.98826,
+        0.92317
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/claude_noble/book_calm/topwear.webp",
+       "rect": [
+        0.34258,
+        0.13222,
+        0.64995,
+        0.35259
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/claude_noble/book_calm/neck.webp",
+       "rect": [
+        0.49093,
+        0.09708,
+        0.56777,
+        0.16379
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "objects",
+       "file": "layers/claude_noble/book_calm/objects.webp",
+       "rect": [
+        0.23372,
+        0.19178,
+        0.40982,
+        0.33532
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/claude_noble/book_calm/handwear.webp",
+       "rect": [
+        0.24013,
+        0.16974,
+        0.74813,
+        0.56403
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/claude_noble/book_calm/ears.webp",
+       "rect": [
+        0.41622,
+        0.07266,
+        0.59658,
+        0.12031
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/claude_noble/book_calm/face.webp",
+       "rect": [
+        0.41195,
+        0.02501,
+        0.57204,
+        0.14056
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/claude_noble/book_calm/nose.webp",
+       "rect": [
+        0.48559,
+        0.09827,
+        0.4984,
+        0.1084
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/claude_noble/book_calm/mouth.webp",
+       "rect": [
+        0.49306,
+        0.11614,
+        0.51334,
+        0.1215
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/claude_noble/book_calm/eyewhite.webp",
+       "rect": [
+        0.4333,
+        0.07743,
+        0.55603,
+        0.10482
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/claude_noble/book_calm/irides.webp",
+       "rect": [
+        0.44397,
+        0.07802,
+        0.54429,
+        0.10423
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/claude_noble/book_calm/eyelash.webp",
+       "rect": [
+        0.42263,
+        0.07385,
+        0.5635,
+        0.10482
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/claude_noble/book_calm/eyebrow.webp",
+       "rect": [
+        0.42476,
+        0.06611,
+        0.55176,
+        0.08934
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/claude_noble/book_calm/blink.webp",
+       "rect": [
+        0.41515,
+        0.05956,
+        0.57631,
+        0.11554
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/claude_noble/book_calm/mouth_open.webp",
+       "rect": [
+        0.47279,
+        0.1084,
+        0.54109,
+        0.13282
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "earwear",
+       "file": "layers/claude_noble/book_calm/earwear.webp",
+       "rect": [
+        0.56884,
+        0.09768,
+        0.58805,
+        0.12805
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/claude_noble/book_calm/front_hair.webp",
+       "rect": [
+        0.39808,
+        0.00596,
+        0.59872,
+        0.39726
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00736,
+      0.00274
+     ]
+    },
+    "book_smile": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/claude_noble/book_smile/back_hair.webp",
+       "rect": [
+        0.04803,
+        0.0,
+        0.91035,
+        0.59738
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/claude_noble/book_smile/footwear.webp",
+       "rect": [
+        0.39274,
+        0.88326,
+        0.5667,
+        1.0
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/claude_noble/book_smile/bottomwear.webp",
+       "rect": [
+        0.01174,
+        0.32102,
+        0.98826,
+        0.92317
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/claude_noble/book_smile/topwear.webp",
+       "rect": [
+        0.34258,
+        0.13222,
+        0.64995,
+        0.35259
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/claude_noble/book_smile/neck.webp",
+       "rect": [
+        0.49093,
+        0.09768,
+        0.56777,
+        0.16438
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "objects",
+       "file": "layers/claude_noble/book_smile/objects.webp",
+       "rect": [
+        0.23372,
+        0.19178,
+        0.40982,
+        0.33532
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/claude_noble/book_smile/handwear.webp",
+       "rect": [
+        0.24013,
+        0.16974,
+        0.74813,
+        0.56403
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/claude_noble/book_smile/ears.webp",
+       "rect": [
+        0.42689,
+        0.07207,
+        0.59445,
+        0.12031
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/claude_noble/book_smile/face.webp",
+       "rect": [
+        0.41195,
+        0.03454,
+        0.56777,
+        0.13996
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/claude_noble/book_smile/nose.webp",
+       "rect": [
+        0.48026,
+        0.09768,
+        0.49733,
+        0.10721
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/claude_noble/book_smile/mouth.webp",
+       "rect": [
+        0.49093,
+        0.11376,
+        0.51441,
+        0.11912
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/claude_noble/book_smile/eyewhite.webp",
+       "rect": [
+        0.4301,
+        0.07564,
+        0.54749,
+        0.10423
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/claude_noble/book_smile/irides.webp",
+       "rect": [
+        0.44077,
+        0.07564,
+        0.53895,
+        0.10423
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/claude_noble/book_smile/eyelash.webp",
+       "rect": [
+        0.41836,
+        0.07088,
+        0.55816,
+        0.10423
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/claude_noble/book_smile/eyebrow.webp",
+       "rect": [
+        0.42263,
+        0.06373,
+        0.53255,
+        0.08815
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/claude_noble/book_smile/blink.webp",
+       "rect": [
+        0.41515,
+        0.05956,
+        0.57631,
+        0.11554
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/claude_noble/book_smile/mouth_open.webp",
+       "rect": [
+        0.47279,
+        0.1084,
+        0.54109,
+        0.13282
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "earwear",
+       "file": "layers/claude_noble/book_smile/earwear.webp",
+       "rect": [
+        0.56777,
+        0.0941,
+        0.58911,
+        0.12746
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/claude_noble/book_smile/front_hair.webp",
+       "rect": [
+        0.39061,
+        0.00596,
+        0.59658,
+        0.39726
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/claude_noble/book_smile/headwear.webp",
+       "rect": [
+        0.54429,
+        0.01429,
+        0.63074,
+        0.13043
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00704,
+      0.00286
+     ]
+    }
+   }
+  },
+  "gpt_full": {
+   "character": "gpt",
+   "name": "白龙礼服",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "clasp_smile": "gpt_full/clasp_smile.webp",
+    "forehead_sigh": "gpt_full/forehead_sigh.webp",
+    "chin_think": "gpt_full/chin_think.webp",
+    "blush_hands": "gpt_full/blush_hands.webp",
+    "rub_eyes": "gpt_full/rub_eyes.webp"
+   },
+   "emotions": {
+    "neutral": "clasp_smile",
+    "smile": "clasp_smile",
+    "gentle": "clasp_smile",
+    "blush": "blush_hands",
+    "love": "blush_hands",
+    "thinking": "chin_think",
+    "exasperated": "forehead_sigh",
+    "sleepy": "rub_eyes"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.49,
+     0.2
+    ],
+    "face": [
+     0.48,
+     0.14
+    ],
+    "headRadius": 0.075,
+    "hairFrom": 0.12,
+    "skirtFrom": 0.45,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {},
+   "baseWidth": 380
+  },
+  "gemini_full": {
+   "character": "gemini",
+   "name": "星芒原装",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "paw_wink": "gemini_full/paw_wink.webp",
+    "wave_nervous": "gemini_full/wave_nervous.webp",
+    "fists_laugh": "gemini_full/fists_laugh.webp",
+    "hips_pout": "gemini_full/hips_pout.webp"
+   },
+   "emotions": {
+    "neutral": "paw_wink",
+    "wink": "paw_wink",
+    "happy": "fists_laugh",
+    "laugh": "fists_laugh",
+    "pout": "hips_pout",
+    "tsundere": "hips_pout",
+    "nervous": "wave_nervous"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.49,
+     0.22
+    ],
+    "face": [
+     0.48,
+     0.16
+    ],
+    "headRadius": 0.08,
+    "hairFrom": 0.14,
+    "skirtFrom": 0.4,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {},
+   "baseWidth": 340
+  },
+  "grok_full": {
+   "character": "grok",
+   "name": "哥特礼服",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "reach_smirk": "grok_full/reach_smirk.webp",
+    "axe_grin": "grok_full/axe_grin.webp",
+    "trophy_wink": "grok_full/trophy_wink.webp",
+    "arms_crossed_pout": "grok_full/arms_crossed_pout.webp"
+   },
+   "emotions": {
+    "neutral": "reach_smirk",
+    "smile": "reach_smirk",
+    "smug": "axe_grin",
+    "wink": "trophy_wink",
+    "happy": "trophy_wink",
+    "laugh": "trophy_wink",
+    "pout": "arms_crossed_pout",
+    "tsundere": "arms_crossed_pout"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.52,
+     0.22
+    ],
+    "face": [
+     0.52,
+     0.16
+    ],
+    "headRadius": 0.08,
+    "hairFrom": 0.12,
+    "skirtFrom": 0.4,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {},
+   "baseWidth": 340
+  },
+  "gpt_front": {
+   "character": "gpt",
+   "name": "正面·表情全",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "calm": "gpt_front/calm.webp",
+    "smile": "gpt_front/smile.webp",
+    "closed_smile": "gpt_front/closed_smile.webp",
+    "surprised": "gpt_front/surprised.webp",
+    "shy": "gpt_front/shy.webp",
+    "puff": "gpt_front/puff.webp",
+    "serious": "gpt_front/serious.webp",
+    "aggrieved": "gpt_front/aggrieved.webp"
+   },
+   "emotions": {
+    "neutral": "calm",
+    "smile": "smile",
+    "gentle": "smile",
+    "happy": "closed_smile",
+    "surprised": "surprised",
+    "blush": "shy",
+    "pout": "puff",
+    "tsundere": "puff",
+    "determined": "serious",
+    "sad": "aggrieved"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.5092,
+     0.2574
+    ],
+    "face": [
+     0.5098,
+     0.2093
+    ],
+    "headRadius": 0.0708,
+    "hairFrom": 0.1893,
+    "skirtFrom": 0.36,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "calm": {
+     "blink": "gpt_front/_blink.webp",
+     "mouth": "gpt_front/_mouth.webp"
+    },
+    "smile": {
+     "blink": "gpt_front/_blink.webp",
+     "mouth": "gpt_front/_mouth.webp"
+    },
+    "closed_smile": {
+     "mouth": "gpt_front/_mouth.webp"
+    },
+    "surprised": {
+     "blink": "gpt_front/_blink.webp"
+    },
+    "shy": {
+     "blink": "gpt_front/_blink.webp",
+     "mouth": "gpt_front/_mouth.webp"
+    },
+    "puff": {
+     "blink": "gpt_front/_blink.webp"
+    },
+    "serious": {
+     "blink": "gpt_front/_blink.webp",
+     "mouth": "gpt_front/_mouth.webp"
+    },
+    "aggrieved": {
+     "blink": "gpt_front/_blink.webp",
+     "mouth": "gpt_front/_mouth.webp"
+    }
+   },
+   "baseWidth": 340,
+   "layered": {
+    "calm": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/gpt_front/calm/back_hair.webp",
+       "rect": [
+        0.09178,
+        0.09113,
+        0.9445,
+        0.96367
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "wings",
+       "file": "layers/gpt_front/calm/wings.webp",
+       "rect": [
+        0.02668,
+        0.23526,
+        1.0,
+        0.40322
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.4,
+       "skirt": 0.0
+      },
+      {
+       "name": "tail",
+       "file": "layers/gpt_front/calm/tail.webp",
+       "rect": [
+        0.59338,
+        0.53782,
+        1.0,
+        0.91245
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.8,
+       "skirt": 0.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/gpt_front/calm/topwear.webp",
+       "rect": [
+        0.09605,
+        0.23764,
+        0.89114,
+        0.93091
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/gpt_front/calm/legwear.webp",
+       "rect": [
+        0.3778,
+        0.4866,
+        0.64568,
+        0.89994
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/gpt_front/calm/footwear.webp",
+       "rect": [
+        0.39808,
+        0.85468,
+        0.59232,
+        0.97856
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/gpt_front/calm/handwear.webp",
+       "rect": [
+        0.18036,
+        0.26385,
+        0.84418,
+        0.67659
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/gpt_front/calm/neck.webp",
+       "rect": [
+        0.48559,
+        0.2156,
+        0.54322,
+        0.25908
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/gpt_front/calm/bottomwear.webp",
+       "rect": [
+        0.07577,
+        0.42466,
+        0.96798,
+        0.97975
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/gpt_front/calm/ears.webp",
+       "rect": [
+        0.38314,
+        0.19535,
+        0.64354,
+        0.21918
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/gpt_front/calm/face.webp",
+       "rect": [
+        0.44077,
+        0.15902,
+        0.57951,
+        0.24181
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/gpt_front/calm/nose.webp",
+       "rect": [
+        0.5048,
+        0.20905,
+        0.51654,
+        0.2156
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/gpt_front/calm/mouth.webp",
+       "rect": [
+        0.49626,
+        0.21918,
+        0.52295,
+        0.2299
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/gpt_front/calm/eyewhite.webp",
+       "rect": [
+        0.45251,
+        0.19416,
+        0.57097,
+        0.21024
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/gpt_front/calm/irides.webp",
+       "rect": [
+        0.46425,
+        0.19476,
+        0.55816,
+        0.20965
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/gpt_front/calm/eyelash.webp",
+       "rect": [
+        0.4429,
+        0.19119,
+        0.57844,
+        0.20846
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/gpt_front/calm/blink.webp",
+       "rect": [
+        0.43223,
+        0.1757,
+        0.59018,
+        0.21858
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/gpt_front/calm/mouth_open.webp",
+       "rect": [
+        0.47385,
+        0.21203,
+        0.54536,
+        0.243
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/gpt_front/calm/headwear.webp",
+       "rect": [
+        0.57951,
+        0.16498,
+        0.6318,
+        0.24479
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/gpt_front/calm/front_hair.webp",
+       "rect": [
+        0.40555,
+        0.08815,
+        0.61366,
+        0.26027
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00711,
+      0.00161
+     ]
+    },
+    "smile": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/gpt_front/smile/back_hair.webp",
+       "rect": [
+        0.09178,
+        0.09113,
+        0.9445,
+        0.96367
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "wings",
+       "file": "layers/gpt_front/smile/wings.webp",
+       "rect": [
+        0.02668,
+        0.23526,
+        1.0,
+        0.40322
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.4,
+       "skirt": 0.0
+      },
+      {
+       "name": "tail",
+       "file": "layers/gpt_front/smile/tail.webp",
+       "rect": [
+        0.59338,
+        0.53782,
+        1.0,
+        0.91185
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.8,
+       "skirt": 0.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/gpt_front/smile/topwear.webp",
+       "rect": [
+        0.09605,
+        0.23764,
+        0.89114,
+        0.93091
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/gpt_front/smile/legwear.webp",
+       "rect": [
+        0.3778,
+        0.4866,
+        0.64568,
+        0.89994
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/gpt_front/smile/footwear.webp",
+       "rect": [
+        0.39381,
+        0.85468,
+        0.59338,
+        0.97856
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/gpt_front/smile/handwear.webp",
+       "rect": [
+        0.18036,
+        0.26385,
+        0.84418,
+        0.67659
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/gpt_front/smile/neck.webp",
+       "rect": [
+        0.48559,
+        0.20786,
+        0.54322,
+        0.25908
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/gpt_front/smile/bottomwear.webp",
+       "rect": [
+        0.07577,
+        0.42466,
+        0.96798,
+        0.97975
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/gpt_front/smile/ears.webp",
+       "rect": [
+        0.38314,
+        0.19535,
+        0.64461,
+        0.21858
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/gpt_front/smile/face.webp",
+       "rect": [
+        0.43436,
+        0.15783,
+        0.57844,
+        0.24181
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/gpt_front/smile/nose.webp",
+       "rect": [
+        0.5048,
+        0.20905,
+        0.51654,
+        0.2168
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/gpt_front/smile/mouth.webp",
+       "rect": [
+        0.50267,
+        0.22275,
+        0.52615,
+        0.22692
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/gpt_front/smile/eyewhite.webp",
+       "rect": [
+        0.44931,
+        0.19297,
+        0.57097,
+        0.21024
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/gpt_front/smile/irides.webp",
+       "rect": [
+        0.45998,
+        0.19297,
+        0.55816,
+        0.21024
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/gpt_front/smile/eyelash.webp",
+       "rect": [
+        0.44077,
+        0.18999,
+        0.57844,
+        0.20727
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/gpt_front/smile/blink.webp",
+       "rect": [
+        0.43223,
+        0.1757,
+        0.59018,
+        0.21858
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/gpt_front/smile/mouth_open.webp",
+       "rect": [
+        0.47385,
+        0.21203,
+        0.54536,
+        0.243
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/gpt_front/smile/headwear.webp",
+       "rect": [
+        0.57951,
+        0.16438,
+        0.63074,
+        0.24419
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/gpt_front/smile/front_hair.webp",
+       "rect": [
+        0.40555,
+        0.08815,
+        0.61366,
+        0.26206
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.0073,
+      0.00173
+     ]
+    }
+   }
+  },
+  "gemini_front": {
+   "character": "gemini",
+   "name": "正面·表情全",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "calm": "gemini_front/calm.webp",
+    "smile": "gemini_front/smile.webp",
+    "closed_smile": "gemini_front/closed_smile.webp",
+    "surprised": "gemini_front/surprised.webp",
+    "shy": "gemini_front/shy.webp",
+    "puff": "gemini_front/puff.webp",
+    "serious": "gemini_front/serious.webp",
+    "aggrieved": "gemini_front/aggrieved.webp"
+   },
+   "emotions": {
+    "neutral": "calm",
+    "smile": "smile",
+    "gentle": "smile",
+    "happy": "closed_smile",
+    "surprised": "surprised",
+    "blush": "shy",
+    "pout": "puff",
+    "tsundere": "puff",
+    "determined": "serious",
+    "sad": "aggrieved"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.5208,
+     0.2179
+    ],
+    "face": [
+     0.5184,
+     0.1633
+    ],
+    "headRadius": 0.0854,
+    "hairFrom": 0.1433,
+    "skirtFrom": 0.34,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "calm": {
+     "blink": "gemini_front/_blink.webp",
+     "mouth": "gemini_front/_mouth.webp"
+    },
+    "smile": {
+     "blink": "gemini_front/_blink.webp",
+     "mouth": "gemini_front/_mouth.webp"
+    },
+    "closed_smile": {
+     "mouth": "gemini_front/_mouth.webp"
+    },
+    "surprised": {
+     "blink": "gemini_front/_blink.webp"
+    },
+    "shy": {
+     "blink": "gemini_front/_blink.webp",
+     "mouth": "gemini_front/_mouth.webp"
+    },
+    "puff": {
+     "blink": "gemini_front/_blink.webp"
+    },
+    "serious": {
+     "blink": "gemini_front/_blink.webp",
+     "mouth": "gemini_front/_mouth.webp"
+    },
+    "aggrieved": {
+     "blink": "gemini_front/_blink.webp",
+     "mouth": "gemini_front/_mouth.webp"
+    }
+   },
+   "baseWidth": 340,
+   "layered": {
+    "calm": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/gemini_front/calm/back_hair.webp",
+       "rect": [
+        0.05229,
+        0.0411,
+        1.0,
+        0.5807
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "tail",
+       "file": "layers/gemini_front/calm/tail.webp",
+       "rect": [
+        0.49947,
+        0.4455,
+        1.0,
+        0.7433
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.8,
+       "skirt": 0.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/gemini_front/calm/topwear.webp",
+       "rect": [
+        0.1302,
+        0.20012,
+        0.89434,
+        0.75521
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/gemini_front/calm/legwear.webp",
+       "rect": [
+        0.35966,
+        0.44669,
+        0.68196,
+        0.90887
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/gemini_front/calm/footwear.webp",
+       "rect": [
+        0.39488,
+        0.87433,
+        0.64141,
+        0.96665
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/gemini_front/calm/handwear.webp",
+       "rect": [
+        0.14835,
+        0.22037,
+        0.88474,
+        0.53722
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/gemini_front/calm/bottomwear.webp",
+       "rect": [
+        0.26254,
+        0.34961,
+        0.72785,
+        0.58845
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/gemini_front/calm/neck.webp",
+       "rect": [
+        0.48879,
+        0.16141,
+        0.55176,
+        0.2168
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "earwear",
+       "file": "layers/gemini_front/calm/earwear.webp",
+       "rect": [
+        0.41089,
+        0.16438,
+        0.63074,
+        0.18999
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/gemini_front/calm/face.webp",
+       "rect": [
+        0.38847,
+        0.05956,
+        0.61686,
+        0.20191
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/gemini_front/calm/mouth.webp",
+       "rect": [
+        0.51014,
+        0.17808,
+        0.52721,
+        0.18166
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/gemini_front/calm/eyewhite.webp",
+       "rect": [
+        0.4461,
+        0.14235,
+        0.58698,
+        0.16557
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/gemini_front/calm/irides.webp",
+       "rect": [
+        0.46105,
+        0.14294,
+        0.57524,
+        0.16498
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/gemini_front/calm/eyelash.webp",
+       "rect": [
+        0.4333,
+        0.13818,
+        0.59872,
+        0.16021
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/gemini_front/calm/eyebrow.webp",
+       "rect": [
+        0.4429,
+        0.12627,
+        0.58378,
+        0.13877
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/gemini_front/calm/blink.webp",
+       "rect": [
+        0.42369,
+        0.12329,
+        0.61153,
+        0.17749
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/gemini_front/calm/mouth_open.webp",
+       "rect": [
+        0.47919,
+        0.16379,
+        0.5635,
+        0.19952
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/gemini_front/calm/headwear.webp",
+       "rect": [
+        0.46958,
+        0.0411,
+        0.66916,
+        0.1626
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/gemini_front/calm/front_hair.webp",
+       "rect": [
+        0.38314,
+        0.02204,
+        0.64248,
+        0.31566
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00845,
+      0.00232
+     ]
+    },
+    "smile": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/gemini_front/smile/back_hair.webp",
+       "rect": [
+        0.05229,
+        0.0411,
+        1.0,
+        0.57892
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "tail",
+       "file": "layers/gemini_front/smile/tail.webp",
+       "rect": [
+        0.49947,
+        0.4455,
+        1.0,
+        0.7433
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.8,
+       "skirt": 0.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/gemini_front/smile/topwear.webp",
+       "rect": [
+        0.1302,
+        0.20012,
+        0.89434,
+        0.75521
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/gemini_front/smile/legwear.webp",
+       "rect": [
+        0.35966,
+        0.44669,
+        0.68196,
+        0.90887
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/gemini_front/smile/footwear.webp",
+       "rect": [
+        0.39488,
+        0.87433,
+        0.64141,
+        0.96665
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/gemini_front/smile/handwear.webp",
+       "rect": [
+        0.14941,
+        0.21977,
+        0.88474,
+        0.59321
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/gemini_front/smile/bottomwear.webp",
+       "rect": [
+        0.26254,
+        0.35021,
+        0.72785,
+        0.58845
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/gemini_front/smile/neck.webp",
+       "rect": [
+        0.48773,
+        0.15962,
+        0.5539,
+        0.21739
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "earwear",
+       "file": "layers/gemini_front/smile/earwear.webp",
+       "rect": [
+        0.41089,
+        0.16379,
+        0.62967,
+        0.1888
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/gemini_front/smile/face.webp",
+       "rect": [
+        0.40448,
+        0.05837,
+        0.61686,
+        0.20131
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/gemini_front/smile/mouth.webp",
+       "rect": [
+        0.5048,
+        0.17213,
+        0.53148,
+        0.1763
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/gemini_front/smile/eyewhite.webp",
+       "rect": [
+        0.4461,
+        0.13639,
+        0.58485,
+        0.16319
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/gemini_front/smile/irides.webp",
+       "rect": [
+        0.45998,
+        0.13699,
+        0.57311,
+        0.1626
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/gemini_front/smile/eyelash.webp",
+       "rect": [
+        0.4365,
+        0.13222,
+        0.59552,
+        0.1626
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/gemini_front/smile/eyebrow.webp",
+       "rect": [
+        0.44077,
+        0.12507,
+        0.58378,
+        0.14056
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/gemini_front/smile/blink.webp",
+       "rect": [
+        0.42369,
+        0.12329,
+        0.61153,
+        0.17749
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/gemini_front/smile/mouth_open.webp",
+       "rect": [
+        0.47919,
+        0.16379,
+        0.5635,
+        0.19952
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/gemini_front/smile/headwear.webp",
+       "rect": [
+        0.47279,
+        0.0411,
+        0.66916,
+        0.162
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/gemini_front/smile/front_hair.webp",
+       "rect": [
+        0.38314,
+        0.02204,
+        0.64141,
+        0.31626
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00832,
+      0.00268
+     ]
+    }
+   }
+  },
+  "grok_front": {
+   "character": "grok",
+   "name": "正面·表情全",
+   "size": [
+    937,
+    1679
+   ],
+   "images": {
+    "calm": "grok_front/calm.webp",
+    "smile": "grok_front/smile.webp",
+    "closed_smile": "grok_front/closed_smile.webp",
+    "surprised": "grok_front/surprised.webp",
+    "shy": "grok_front/shy.webp",
+    "puff": "grok_front/puff.webp",
+    "serious": "grok_front/serious.webp",
+    "aggrieved": "grok_front/aggrieved.webp"
+   },
+   "emotions": {
+    "neutral": "calm",
+    "smile": "smile",
+    "smug": "smile",
+    "happy": "closed_smile",
+    "laugh": "closed_smile",
+    "surprised": "surprised",
+    "blush": "shy",
+    "pout": "puff",
+    "tsundere": "puff",
+    "determined": "serious",
+    "sad": "aggrieved"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.4882,
+     0.2096
+    ],
+    "face": [
+     0.4885,
+     0.1575
+    ],
+    "headRadius": 0.0783,
+    "hairFrom": 0.1375,
+    "skirtFrom": 0.36,
+    "anchor": [
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": {
+    "calm": {
+     "blink": "grok_front/_blink.webp",
+     "mouth": "grok_front/_mouth.webp"
+    },
+    "smile": {
+     "blink": "grok_front/_blink.webp"
+    },
+    "surprised": {
+     "blink": "grok_front/_blink.webp"
+    },
+    "shy": {
+     "blink": "grok_front/_blink.webp",
+     "mouth": "grok_front/_mouth.webp"
+    },
+    "puff": {
+     "blink": "grok_front/_blink.webp"
+    },
+    "serious": {
+     "blink": "grok_front/_blink.webp",
+     "mouth": "grok_front/_mouth.webp"
+    },
+    "aggrieved": {
+     "blink": "grok_front/_blink.webp",
+     "mouth": "grok_front/_mouth.webp"
+    }
+   },
+   "baseWidth": 340,
+   "layered": {
+    "calm": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/grok_front/calm/back_hair.webp",
+       "rect": [
+        0.01921,
+        0.05599,
+        0.97759,
+        0.52889
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/grok_front/calm/handwear.webp",
+       "rect": [
+        0.13234,
+        0.21739,
+        0.86019,
+        0.5277
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/grok_front/calm/neck.webp",
+       "rect": [
+        0.46105,
+        0.15724,
+        0.53469,
+        0.2162
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/grok_front/calm/footwear.webp",
+       "rect": [
+        0.40875,
+        0.83383,
+        0.60192,
+        0.96426
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/grok_front/calm/legwear.webp",
+       "rect": [
+        0.36499,
+        0.45861,
+        0.65422,
+        0.84872
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/grok_front/calm/bottomwear.webp",
+       "rect": [
+        0.03522,
+        0.35795,
+        0.97012,
+        0.91126
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/grok_front/calm/topwear.webp",
+       "rect": [
+        0.03308,
+        0.17451,
+        0.97012,
+        0.91185
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/grok_front/calm/headwear.webp",
+       "rect": [
+        0.28388,
+        0.03514,
+        0.6841,
+        0.18285
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/grok_front/calm/ears.webp",
+       "rect": [
+        0.34685,
+        0.13699,
+        0.62113,
+        0.17808
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/grok_front/calm/face.webp",
+       "rect": [
+        0.39274,
+        0.08815,
+        0.56884,
+        0.19535
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/grok_front/calm/nose.webp",
+       "rect": [
+        0.48132,
+        0.15307,
+        0.49413,
+        0.16319
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/grok_front/calm/mouth.webp",
+       "rect": [
+        0.47279,
+        0.16855,
+        0.51227,
+        0.18166
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/grok_front/calm/eyewhite.webp",
+       "rect": [
+        0.41515,
+        0.13341,
+        0.55816,
+        0.16021
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/grok_front/calm/irides.webp",
+       "rect": [
+        0.42903,
+        0.13341,
+        0.54429,
+        0.15902
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/grok_front/calm/eyelash.webp",
+       "rect": [
+        0.39915,
+        0.12924,
+        0.57097,
+        0.15664
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/grok_front/calm/eyebrow.webp",
+       "rect": [
+        0.49413,
+        0.11674,
+        0.54429,
+        0.12746
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/grok_front/calm/blink.webp",
+       "rect": [
+        0.40128,
+        0.11852,
+        0.57737,
+        0.17094
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth_open",
+       "file": "layers/grok_front/calm/mouth_open.webp",
+       "rect": [
+        0.43223,
+        0.15307,
+        0.54536,
+        0.19714
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/grok_front/calm/front_hair.webp",
+       "rect": [
+        0.36179,
+        0.01191,
+        0.6222,
+        0.30911
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00858,
+      0.00268
+     ]
+    },
+    "smile": {
+     "layers": [
+      {
+       "name": "back hair",
+       "file": "layers/grok_front/smile/back_hair.webp",
+       "rect": [
+        0.01921,
+        0.03514,
+        0.97759,
+        0.52889
+       ],
+       "par": 0.3,
+       "head": "fade",
+       "hair": 1.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "handwear",
+       "file": "layers/grok_front/smile/handwear.webp",
+       "rect": [
+        0.13234,
+        0.21739,
+        0.86019,
+        0.5277
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "neck",
+       "file": "layers/grok_front/smile/neck.webp",
+       "rect": [
+        0.46105,
+        0.15664,
+        0.53469,
+        0.2162
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "legwear",
+       "file": "layers/grok_front/smile/legwear.webp",
+       "rect": [
+        0.36499,
+        0.45861,
+        0.65422,
+        0.84991
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "footwear",
+       "file": "layers/grok_front/smile/footwear.webp",
+       "rect": [
+        0.40768,
+        0.83383,
+        0.60192,
+        0.96426
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "bottomwear",
+       "file": "layers/grok_front/smile/bottomwear.webp",
+       "rect": [
+        0.03415,
+        0.35795,
+        0.97012,
+        0.91066
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 1.0
+      },
+      {
+       "name": "topwear",
+       "file": "layers/grok_front/smile/topwear.webp",
+       "rect": [
+        0.03308,
+        0.1751,
+        0.97012,
+        0.91185
+       ],
+       "par": 0.0,
+       "head": "none",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "headwear",
+       "file": "layers/grok_front/smile/headwear.webp",
+       "rect": [
+        0.3063,
+        0.03633,
+        0.65635,
+        0.18285
+       ],
+       "par": 0.3,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "ears",
+       "file": "layers/grok_front/smile/ears.webp",
+       "rect": [
+        0.34685,
+        0.13758,
+        0.62113,
+        0.17868
+       ],
+       "par": 0.25,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "face",
+       "file": "layers/grok_front/smile/face.webp",
+       "rect": [
+        0.38954,
+        0.08815,
+        0.57417,
+        0.19655
+       ],
+       "par": 0.6,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "nose",
+       "file": "layers/grok_front/smile/nose.webp",
+       "rect": [
+        0.47812,
+        0.15843,
+        0.492,
+        0.16677
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "mouth",
+       "file": "layers/grok_front/smile/mouth.webp",
+       "rect": [
+        0.46211,
+        0.16677,
+        0.52295,
+        0.19059
+       ],
+       "par": 0.8,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyewhite",
+       "file": "layers/grok_front/smile/eyewhite.webp",
+       "rect": [
+        0.40768,
+        0.13341,
+        0.5603,
+        0.16438
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "irides",
+       "file": "layers/grok_front/smile/irides.webp",
+       "rect": [
+        0.42156,
+        0.13341,
+        0.54536,
+        0.16379
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyelash",
+       "file": "layers/grok_front/smile/eyelash.webp",
+       "rect": [
+        0.39808,
+        0.12924,
+        0.57097,
+        0.16438
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "eyebrow",
+       "file": "layers/grok_front/smile/eyebrow.webp",
+       "rect": [
+        0.40662,
+        0.11733,
+        0.55069,
+        0.13639
+       ],
+       "par": 0.9,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "blink",
+       "file": "layers/grok_front/smile/blink.webp",
+       "rect": [
+        0.40128,
+        0.11852,
+        0.57737,
+        0.17094
+       ],
+       "par": 0.85,
+       "head": "rigid",
+       "hair": 0.0,
+       "skirt": 0.0
+      },
+      {
+       "name": "front hair",
+       "file": "layers/grok_front/smile/front_hair.webp",
+       "rect": [
+        0.36179,
+        0.01191,
+        0.6222,
+        0.30911
+       ],
+       "par": 1.15,
+       "head": "fade",
+       "hair": 0.35,
+       "skirt": 0.0
+      }
+     ],
+     "eye": [
+      0.00916,
+      0.0031
+     ]
+    }
+   }
+  }
+ },
+ "characters": {
+  "claude": {
+   "name": "Claude大小姐",
+   "short": "大小姐",
+   "skins": [
+    "full",
+    "stand",
+    "bust",
+    "claude_noble"
+   ]
+  },
+  "gpt": {
+   "name": "GPT白龙娘",
+   "short": "白龙娘",
+   "skins": [
+    "gpt_full",
+    "gpt_front"
+   ]
+  },
+  "gemini": {
+   "name": "Gemini猫猫",
+   "short": "猫猫",
+   "skins": [
+    "gemini_full",
+    "gemini_front"
+   ]
+  },
+  "grok": {
+   "name": "Grok雌小鬼",
+   "short": "Grok",
+   "skins": [
+    "grok_full",
+    "grok_front"
+   ]
+  }
+ }
+}

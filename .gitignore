@@ -1,0 +1,13 @@
+# 依赖和打包产物
+node_modules/
+dist/
+# 构建中间文件（scripts/transplant_faces.py 生成，含素材原图副本，可以重新生成）
+art/
+# Python 缓存
+__pycache__/
+*.pyc
+# 本机文件：快捷方式、日志、密钥
+*.lnk
+*.log
+.env
+secrets.json

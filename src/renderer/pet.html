@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Claude大小姐</title>
+<link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <div id="bubble" class="hidden"><div id="bubble-text"></div></div>
+  <canvas id="stage"></canvas>
+  <form id="input-bar" class="hidden" autocomplete="off">
+    <input id="input" type="text" maxlength="2000" placeholder="和大小姐说点什么…（Esc 关闭）">
+    <button type="submit" id="send" title="发送">➤</button>
+  </form>
+  <script src="../shared/vocab.js"></script>
+  <script src="lines.js"></script>
+  <script src="rig.js"></script>
+  <script src="motions.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
