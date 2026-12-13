@@ -3,7 +3,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 const SEND = new Set([
   "pet:set-ignore", "pet:drag-move", "pet:drag-end", "pet:context-menu", "pet:scale", "pet:focus",
-  "panel:open", "chat:send", "chat:abort", "pet:say-local",
+  "panel:open", "chat:send", "chat:abort", "pet:say-local", "pet:touch",
 ]);
 const INVOKE = new Set([
   "cfg:get", "cfg:set", "key:set", "models:list", "history:get", "history:clear", "chat:busy", "claude:detect",
@@ -11,7 +11,7 @@ const INVOKE = new Set([
 ]);
 const ON = new Set([
   "pet:cursor", "pet:config", "pet:command", "panel:tab",
-  "ai:start", "ai:text", "ai:tag", "ai:done", "ai:error", "history:append", "history:cleared", "memory:updated",
+  "pet:touch-local", "ai:start", "ai:text", "ai:tag", "ai:done", "ai:error", "history:append", "history:cleared", "memory:updated",
 ]);
 
 contextBridge.exposeInMainWorld("pet", {

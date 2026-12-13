@@ -32,6 +32,7 @@
   async function applySkin(key) {
     skin = manifest.skins[key] || manifest.skins.full;
     rig.setRig(skin.rig, skin.size[1] / skin.size[0]);
+    setTimeout(warmLayerMasks, 0);
     rig.setLegStretch(cfg.legStretch, hasLegs());
     applyInputMode();
     resize();
@@ -474,13 +475,131 @@
     api.send("pet:scale", e.deltaY < 0 ? 0.1 : -0.1);
   }, { passive: false });
 
+  // ---------------- 点她：按部位判定，交给 AI 回应（没设置 AI 时用本地台词） ----------------
+  // 拆过层的图：看点击处最上面是哪一层（头发、脸、手、裙子、翅膀……），最准。
+  // 同一套身体的表情图（正面·表情全、纹章书的 book_*）共用一份分层；其他单图用骨架参数粗分。
+  const LAYER_REGION = {
+    "front hair": "hair", "back hair": "hair", headwear: "headwear", ears: "ears", earwear: "ears",
+    face: "face", nose: "face", mouth: "face", eyewhite: "face", irides: "face", eyelash: "face", eyebrow: "face",
+    neck: "body", topwear: "body", handwear: "hand", bottomwear: "skirt", legwear: "leg", footwear: "feet",
+    wings: "wings", tail: "tail", objects: "item",
+  };
+  const SKIP_LAYERS = new Set(["blink", "mouth_open"]); // 眨眼 / 张嘴贴片盖在脸上，不参与判定
+  const FRONT_SET = new Set(["calm", "smile", "closed_smile", "surprised", "shy", "puff", "serious", "aggrieved"]);
+  const maskCache = new Map(); // 图层文件 → { w, h, a: Uint8Array }
+  function layerMask(file) {
+    if (maskCache.has(file)) return maskCache.get(file);
+    const m = { w: 0, h: 0, a: null };
+    maskCache.set(file, m);
+    const img = new Image();
+    img.onload = () => {
+      const w = Math.max(8, Math.min(96, Math.round(img.width / 8))), h = Math.max(8, Math.round(w * img.height / img.width));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(img, 0, 0, w, h);
+      const d = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+      for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+      Object.assign(m, { w, h, a });
+    };
+    img.src = assetUrl(file);
+    return m;
+  }
+  /** 当前图对应的分层：自己有分层就用自己的，同一套身体的表情图借用同套的分层 */
+  function bodyLayers() {
+    const L = skin && skin.layered;
+    if (!L || !currentImage) return null;
+    if (L[currentImage]) return L[currentImage];
+    const base = (n) => n.replace(/^book_/, "");
+    const prefix = (n) => (n.startsWith("book_") ? "book_" : "");
+    if (!FRONT_SET.has(base(currentImage))) return null;
+    const k = Object.keys(L).find((n) => FRONT_SET.has(base(n)) && prefix(n) === prefix(currentImage));
+    return k ? L[k] : null;
+  }
+  function layerRegion(hit) {
+    const spec = bodyLayers();
+    if (!spec) return null;
+    for (let i = spec.layers.length - 1; i >= 0; i--) {
+      const ly = spec.layers[i];
+      if (SKIP_LAYERS.has(ly.name) || !LAYER_REGION[ly.name]) continue;
+      const [x0, y0, x1, y1] = ly.rect;
+      if (hit.u < x0 || hit.u >= x1 || hit.v < y0 || hit.v >= y1) continue;
+      const m = layerMask(ly.file);
+      if (!m.a) continue; // 还没加载好
+      const mx = Math.min(m.w - 1, Math.floor((hit.u - x0) / (x1 - x0) * m.w));
+      const my = Math.min(m.h - 1, Math.floor((hit.v - y0) / (y1 - y0) * m.h));
+      if (m.a[my * m.w + mx] > 60) return LAYER_REGION[ly.name];
+    }
+    return null;
+  }
+  // 预先把当前形象的分层遮罩读好，第一次点击就能用
+  function warmLayerMasks() {
+    if (!skin || !skin.layered) return;
+    for (const spec of Object.values(skin.layered)) for (const ly of spec.layers) if (LAYER_REGION[ly.name]) layerMask(ly.file);
+  }
+
+  /**
+   * 点击位置 → 部位。先看分层；没有分层时用形象的骨架参数（脸、脖子、头部半径、裙摆起点）粗分。
+   * 坐标是图片里的归一化 u / v；头部半径按高度算，所以横向距离要乘宽高比。
+   */
+  function touchRegion(hit) {
+    const r = skin.rig, aspect = skin.size[0] / skin.size[1];
+    const [fu, fv] = r.face, [nu, nv] = r.neck, R = r.headRadius;
+    const dx = (hit.u - fu) * aspect, dy = hit.v - fv;
+    const inHead = Math.hypot(dx, dy) < R * 1.25, aboveEyes = hit.v < fv - R * 0.35;
+    const byLayer = layerRegion(hit);
+    if (byLayer) {
+      // 头顶的头发算摸头；衣服离身体中线远的是袖子
+      if (byLayer === "hair" && inHead && aboveEyes) return "head";
+      if (byLayer === "body" && Math.abs(hit.u - nu) * aspect > R * 1.3) return "arm";
+      return byLayer;
+    }
+    if (hit.v < nv) {
+      if (inHead) return aboveEyes ? "head" : Math.abs(dx) < R * 0.75 ? "face" : "hair";
+      return aboveEyes ? "head" : "hair";
+    }
+    if (hit.v < r.skirtFrom) return Math.abs(hit.u - nu) * aspect > R * 1.3 ? "arm" : "body";
+    if (hit.v > 0.9) return "feet";
+    return hit.v < r.skirtFrom + 0.22 ? "skirt" : "leg";
+  }
+  // 点下去马上有反应（表情 + 小动作），台词等连点结束后再说
+  const TOUCH_FX = {
+    head: ["blush", "wiggle"], hair: ["surprised", "tilt"], face: ["surprised", "shiver"], arm: ["blush", "lean"],
+    body: ["surprised", "hop"], skirt: ["blush", "shiver"], leg: ["surprised", "hop"], feet: ["surprised", "hop"],
+    hand: ["blush", "lean"], ears: ["surprised", "shiver"], headwear: ["surprised", "tilt"],
+    wings: ["surprised", "wiggle"], tail: ["surprised", "shiver"], item: ["smile", "tilt"],
+  };
+  let touch = null;
   function onClick(hit) {
     wakeUp();
     if (busy) return;
-    const neckV = skin.rig.neck[1];
-    if (hit.v < neckV) say(Lines.headpat(charId()));
-    else say(Lines.poke(charId()));
+    const region = touchRegion(hit);
+    const [emo, motion] = TOUCH_FX[region] || TOUCH_FX.body;
+    setEmotion(emo, { hold: 2500 });
+    play(motion);
+    // 连点合并成一次：同一部位 0.7 秒内再点就累加次数
+    if (touch && touch.region !== region) flushTouch();
+    if (!touch) touch = { region, count: 0, timer: null };
+    touch.count += 1;
+    clearTimeout(touch.timer);
+    touch.timer = setTimeout(flushTouch, 700);
   }
+  function flushTouch() {
+    if (!touch) return;
+    const t = touch;
+    touch = null;
+    clearTimeout(t.timer);
+    api.send("pet:touch", { region: t.region, count: t.count });
+  }
+  // 调试用：截图脚本用来测部位判定和模拟点击
+  window.__petRegion = (u, v) => touchRegion({ u, v });
+  window.__petTouch = (u, v) => onClick({ u, v });
+  window.__petFace = () => skin.rig.face;
+
+  // 主进程决定不走 AI（没设置、冷却中、正在回话）时，用本地台词
+  api.on("pet:touch-local", ({ region }) => {
+    if (busy) return;
+    say(["head", "hair", "ears", "headwear"].includes(region) ? Lines.headpat(charId()) : Lines.poke(charId()));
+  });
 
   // ---------------- 闲置 / 睡觉 / 自言自语 ----------------
   function noteActivity() {
