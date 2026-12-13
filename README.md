@@ -2,6 +2,8 @@
 
 # AI少女桌宠 · AI Shoujo
 
+**中文** | [English](README.en.md)
+
 **会转头看你、能陪你聊天的二次元 AI 娘桌面宠物**
 
 Claude大小姐 · GPT白龙娘 · Gemini猫猫 · Grok雌小鬼
@@ -15,8 +17,6 @@ Claude大小姐 · GPT白龙娘 · Gemini猫猫 · Grok雌小鬼
 </div>
 
 用社区 AI 娘（AI 拟人化少女）立绘做的桌面宠物（桌宠），支持 Windows 和 Linux。四位角色站在桌面上陪你：Live2D 风格的动态立绘，会呼吸、眨眼、说话时动嘴，头和眼睛跟着鼠标转；可以接入 Claude、ChatGPT、DeepSeek、通义千问、Kimi、智谱 GLM、Gemini、Ollama 等大模型聊天，她会按自己的人设回话、换表情，还会记住你说过的事。
-
-*A desktop pet featuring four anime "AI-chan" girls (Claude, GPT, Gemini, Grok) with Live2D-style animation, mouse-following head and eyes, and chat via Claude / OpenAI-compatible LLMs. Windows & Linux.*
 
 **亮点**
 
@@ -163,7 +163,7 @@ git push origin v1.0.0
 - **Anthropic API**：填 Anthropic API Key；也可以留空，程序会读取环境变量 `ANTHROPIC_API_KEY` 或 `ant auth login` 登录后的凭据。默认模型 `claude-opus-5-5`，思考深度（effort）默认 `low`，聊天时回复更快。使用官方地址时，会开启服务端的拒答兜底（refusal fallbacks）。
 - **其他模型**：DeepSeek、通义千问、Kimi、智谱 GLM、Gemini、OpenRouter、Ollama 都走 OpenAI 兼容接口。选服务商、填 Key，点「获取模型列表」选一个模型即可。「自定义」可以填任意 OpenAI 兼容地址。
 
-API Key 用 Windows 系统加密（DPAPI，通过 Electron safeStorage）保存在本机，不会明文落盘。
+API Key 通过 Electron safeStorage 加密保存在本机：Windows 用 DPAPI；Linux 用系统钥匙串（GNOME Keyring / KWallet），没有钥匙串时 Electron 只能做简单混淆，这时请把数据目录当作敏感文件看待。
 
 AI 回复开头会带 `[表情|动作]` 标签，例如 `[smile|nod]`。程序把标签解析成表情和动作，标签本身不会显示出来。
 
@@ -171,7 +171,7 @@ AI 回复开头会带 `[表情|动作]` 标签，例如 `[smile|nod]`。程序�
 
 ## 记忆
 
-- **对话记录**：存在 `%APPDATA%\Claude大小姐桌宠\history.json`，重启不会丢，最多保留最近 400 句。每次聊天带上最近 20 轮。
+- **对话记录**：存在数据目录（Windows 是 `%APPDATA%\Claude大小姐桌宠`，Linux 是 `~/.config/Claude大小姐桌宠`）的 `history.json`，重启不会丢，最多保留最近 400 句。每次聊天带上最近 20 轮。
 - **长期记忆**：滑出这 20 轮的旧对话，每攒够约 8 轮，就在后台让模型整理成一小段备忘（最多 500 字），存在 `memory.json`，以后每次聊天都放进系统提示。备忘只记以后用得上的事，比如称呼、喜好、近况、约定，寒暄和一次性的问答不记。
 - **额外消耗**：每句话多带几百 token 的备忘，另外大约每 8 轮多一次整理请求。合起来比不开多 10% 左右。用 Claude 订阅时占的是订阅额度，不另外花钱。
 - 在「设置 → 长期记忆」里可以查看、修改、立即整理或清空备忘，也可以关掉这个功能。在「对话」页清空记录时，长期记忆也会一起清空。
@@ -183,7 +183,7 @@ AI 回复开头会带 `[表情|动作]` 标签，例如 `[smile|nod]`。程序�
 - WebGL 上下文丢失后自动恢复；WebGL 不可用时退回 Canvas2D
 - 配置文件原子写入并保留备份，文件损坏时自动回退
 - 显示器插拔或分辨率变化后，会把她拉回屏幕可见范围
-- 日志在 `%APPDATA%\Claude大小姐桌宠\logs\main.log`，配置和聊天记录也在这个目录里
+- 日志在数据目录的 `logs/main.log`，配置和聊天记录也在这个目录里
 
 ## 调试用的环境变量
 
@@ -192,6 +192,7 @@ AI 回复开头会带 `[表情|动作]` 标签，例如 `[smile|nod]`。程序�
 - `PET_SNAPSHOT_CHAT=1`：截图脚本里再加一轮 AI 对话
 - `PET_SNAPSHOT_PANEL=1`：打开设置面板，截一张「长期记忆」区域
 - `PET_SNAPSHOT_CHAR=gpt`：启动后先切到这个角色再截图
+- `PET_SNAPSHOT_LOOK=1`：只测视线：停在待机姿势，鼠标依次放到左、右、上、下各截一张，再连拍抓眨眼和说话时的口型
 
 ### 三位 AI 娘的「正面·表情全」形象
 
@@ -205,7 +206,6 @@ python scripts/build_assets.py              # 打包成 gpt_front / gemini_front
 
 正面原图放在 `art/fronts/`。每个部位（左眼、右眼、嘴、两颊）单独做相似变换，嘴按「平静」的嘴对齐水平位置
 （设定图里有的表情嘴画得偏一边）。之前试过贴到图库里歪头 / 侧脸的立绘上，眼距和嘴都对不上，已放弃。
-- `PET_SNAPSHOT_LOOK=1`：只测视线：停在待机姿势，鼠标依次放到左、右、上、下各截一张，再连拍抓眨眼和说话时的口型
 
 ## 署名与协议
 
