@@ -2,7 +2,9 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [1.1.0] - 2026-12-13
+
+让第一次用的人更容易上手。
 
 ### 新增
 
@@ -41,5 +43,5 @@
 - Windows：安装版和免安装版（x64）。
 - Linux：`.deb` 和 `.AppImage`（x86_64）。
 
-[Unreleased]: https://github.com/XYTong/AI_shoujo/compare/v1.0.0...HEAD
+[1.1.0]: https://github.com/XYTong/AI_shoujo/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/XYTong/AI_shoujo/releases/tag/v1.0.0
