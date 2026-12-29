@@ -46,9 +46,10 @@ const GROK_PERSONA = `你是「Grok雌小鬼」（也叫 Grok娘），住在对�
 const CHAR_DEFAULTS = {
   // Claude大小姐默认用原设「纹章书」：端庄典雅、手捧皮面纹章书；原来的橙发蓬裙全身图留作可选形象
   claude: { persona: DEFAULT_PERSONA, skin: "claude_noble" },
-  // 默认用「正面·表情全」：设定图的 8 个表情都在，脸和名字对得上；原来的图库立绘留作可选形象
+  // 默认用「正面·表情全」：设定图的 8 个表情都在，脸和名字对得上；原来的图库立绘留作可选形象。
+  // Gemini猫猫默认用 Live2D 模型，图片形象都留作可选
   gpt: { persona: GPT_PERSONA, skin: "gpt_front" },
-  gemini: { persona: GEMINI_PERSONA, skin: "gemini_front" },
+  gemini: { persona: GEMINI_PERSONA, skin: "gemini_live" },
   grok: { persona: GROK_PERSONA, skin: "grok_front" },
 };
 // 改名前的默认人设（用户没改过的话换成新版）
@@ -68,7 +69,7 @@ const OLD_DEFAULT_PERSONAS = [`你是「Claude大小姐」，一位住在用户�
 - 对方累了就提醒休息，难过就安慰，开心就一起开心。不说教，不冷漠。`];
 
 const DEFAULTS = {
-  version: 8,
+  version: 9,
   onboarded: false,    // 第一次启动时弹出欢迎页（引导选 AI），弹过就不再弹
   character: "claude", // 当前角色；下面的 persona / skin / provider 是当前角色的，其他角色的存在 chars 里
   chars: {},
@@ -180,6 +181,12 @@ class Store {
     if (ver < 8 && raw.version) {
       // 欢迎页是新装才弹：已经在用的老用户（配置文件早就有了）直接当作看过
       this.data.onboarded = true;
+    }
+    if (ver < 9) {
+      // Gemini猫猫的默认形象换成 Live2D 模型：还停在旧默认上的跟着换，自己选过别的不动
+      const up = (id, skin) => (id === "gemini" && skin === "gemini_front" ? "gemini_live" : skin);
+      this.data.skin = up(this.data.character, this.data.skin);
+      for (const [id, c] of Object.entries(this.data.chars || {})) if (c && c.skin) c.skin = up(id, c.skin);
     }
     this.data.version = DEFAULTS.version;
     if (!CHAR_DEFAULTS[this.data.character]) this.data.character = "claude";

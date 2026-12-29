@@ -65,10 +65,10 @@ Switch from right-click → 角色 (Characters), or the Characters section of th
 
 - **Claude Ojou-sama (Claude大小姐)**: default look "原设·纹章书" (standing with her crest book; 8 expressions plus covered-mouth laugh, flowers, reading, waving and reading a letter). Three more looks, "Full body", "Galgame sprite" and "Bust", with 100+ expressions and actions.
 - **GPT White Dragon (GPT白龙娘)**: white dragon gown, 5 poses.
-- **Gemini Kitty (Gemini猫猫)**: original star outfit, 4 poses.
+- **Gemini Kitty (Gemini猫猫)**: default look "Live2D·星芒" (a Live2D-style model that turns her head, with 19 expressions and mouth shapes that follow each syllable). Also has the "Front · all expressions" look and 4 poses in her original star outfit.
 - **Grok Mesugaki (Grok雌小鬼)**: gothic dress, 4 poses.
 
-GPT, Gemini and Grok default to the "Front · all expressions" look (the 8 expressions from their character sheets); the gallery poses remain as optional looks. See [CREDITS.md](CREDITS.md) for where the art comes from. The names are the ones most commonly used online.
+GPT and Grok default to the "Front · all expressions" look (the 8 expressions from their character sheets); the gallery poses remain as optional looks. See [CREDITS.md](CREDITS.md) for where the art comes from. The names are the ones most commonly used online.
 
 **Expressions only map to real art**: each look's `emotions` lists only images whose face really shows that expression. The AI prompt and the right-click Expressions menu offer only the expressions the current look has; several expressions on one image share one menu entry. When a line or the AI asks for one that's missing, she keeps her current face instead of borrowing an unrelated image.
 

@@ -16,6 +16,11 @@
 | [sus66618/ai-girls-gallery](https://github.com/sus66618/ai-girls-gallery) | `assets/gpt_full`、`assets/gemini_full`、`assets/grok_full`；`assets/claude_noble` 里的掩嘴笑、读书、挥手、捧花、读信 | 整理者新增的生成作品可自由使用；原始角色形象依原作者权利 |
 | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) | 设定图的 8 个表情和正面三视图：`assets/*_front` 三套「正面·表情全」形象，以及移植到 `assets/claude_noble` 上的表情 | CC BY-NC-SA 4.0 |
 
+## Live2D 模型和播放器
+
+- **Gemini猫猫「Live2D·星芒」**（`assets/gemini_live/gemini.p2lrt`）：立绘、分层补图、眼睛和嘴型由 GPT 的图像生成按参考图重新绘制；角色原设定来自 ZipZipPipe（胖次狐），参考的设定图来自 ai-chan-sheets（CC BY-NC-SA 4.0）。对齐、拆层和绑定由本项目完成，绑定工具是 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 4.1.4（编辑器为 GPL-3.0，只作为独立工具使用，不包含在本仓库里）。
+- **播放器** `src/renderer/p2l/`：来自 PSD2Live 的运行时，MIT 许可，见 [LICENSE](src/renderer/p2l/LICENSE) 和 [THIRD_PARTY_NOTICES.md](src/renderer/p2l/THIRD_PARTY_NOTICES.md)。`p2l.js` 有一处修改：图片缩小显示时使用多级贴图，减少锯齿。
+
 ## 本项目自己做的部分
 
 - **表情移植**：`scripts/transplant_faces.py` 把 ai-chan-sheets 设定图里的眼睛、嘴、两颊对齐后贴到全身立绘上（`*_front`、`claude_noble` 的 `book_*`）。
