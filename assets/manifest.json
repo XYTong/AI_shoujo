@@ -2289,6 +2289,62 @@
    "overlays": {},
    "baseWidth": 380
   },
+  "gemini_live": {
+   "character": "gemini",
+   "name": "Live2D·星芒",
+   "size": [
+    971,
+    1619
+   ],
+   "images": {},
+   "emotions": {
+    "neutral": "calm",
+    "smile": "smile",
+    "gentle": "gentle",
+    "happy": "happy",
+    "laugh": "laugh",
+    "blush": "shy",
+    "love": "love",
+    "pout": "pout",
+    "tsundere": "pout",
+    "angry": "angry",
+    "sad": "sad",
+    "surprised": "surprised",
+    "thinking": "thinking",
+    "confused": "confused",
+    "smug": "smug",
+    "sleepy": "sleepy",
+    "wink": "wink",
+    "nervous": "nervous",
+    "determined": "serious",
+    "dark": "dark"
+   },
+   "specials": [],
+   "rig": {
+    "neck": [
+     0.5,
+     0.212
+    ],
+    "face": [
+     0.5,
+     0.157
+    ],
+    "headRadius": 0.075,
+    "topV": 0.004,
+    "hairFrom": 0.14,
+    "skirtFrom": 0.36,
+    "anchor": [
+     0.5,
+     0.957
+    ]
+   },
+   "overlays": {},
+   "baseWidth": 360,
+   "live": {
+    "model": "gemini_live/gemini.p2lrt",
+    "fallback": "gemini_front"
+   }
+  },
   "gemini_full": {
    "character": "gemini",
    "name": "星芒原装",
@@ -4301,6 +4357,7 @@
    "name": "Gemini猫猫",
    "short": "猫猫",
    "skins": [
+    "gemini_live",
     "gemini_full",
     "gemini_front"
    ]

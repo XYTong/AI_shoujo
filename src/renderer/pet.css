@@ -5,10 +5,13 @@ html, body {
   background: transparent; overflow: hidden; user-select: none;
   font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
 }
-#stage {
+#stage, #live {
   position: absolute; left: 0; right: 0; bottom: var(--input-h);
   width: 100%; height: calc(100% - var(--bubble-h) - var(--input-h));
 }
+/* Live2D 模型画在上面这一层，鼠标事件仍由 #stage 接 */
+#live { pointer-events: none; transform-origin: 50% 90%; }
+#live[hidden] { display: none; }
 body.dragging #stage { cursor: grabbing; }
 #stage.hover { cursor: pointer; }
 

@@ -12,7 +12,10 @@
   const input = document.getElementById("input");
   const sendBtn = document.getElementById("send");
 
-  const rig = new window.Rig(canvas);
+  // 两种画法，接口相同：flat 画图片（可拆层），live 画 Live2D 式模型。形象里写了 live 就用后者
+  const flat = new window.Rig(canvas);
+  const live = new window.LiveRig(document.getElementById("live"));
+  let rig = flat;
   window.__petRig = rig; // 调试：devshot 截图时记录当前是不是分层在画
   let cfg = null, manifest = null, skin = null;
   let emotion = "smile";          // 当前情绪
@@ -29,14 +32,33 @@
   const charId = () => (cfg && cfg.character) || "claude";
   const charInfo = () => ((manifest && manifest.characters) || {})[charId()] || { name: "Claude大小姐", short: "大小姐" };
 
+  function useRig(r) {
+    if (r === rig) return;
+    if (r === live) { flat.cur = flat.next = null; flat.render(0); } // 清掉上一个形象的画面
+    live.canvas.hidden = r !== live;
+    window.__petRig = rig = r;
+  }
+
+  let skinSeq = 0;
   async function applySkin(key) {
-    skin = manifest.skins[key] || manifest.skins.full;
+    const seq = ++skinSeq;
+    let next = manifest.skins[key] || manifest.skins.full;
+    if (next.live) {
+      try { await live.open(assetUrl(next.live.model)); } catch (e) {
+        console.error("模型载入失败，改用图片形象", e);
+        next = manifest.skins[next.live.fallback] || manifest.skins.full;
+      }
+      if (seq !== skinSeq) return; // 载入期间又换了形象
+    }
+    skin = next;
+    useRig(skin.live ? live : flat);
     rig.setRig(skin.rig, skin.size[1] / skin.size[0]);
     setTimeout(warmLayerMasks, 0);
     rig.setLegStretch(cfg.legStretch, hasLegs());
     applyInputMode();
     resize();
     await setEmotion(emotion, { instant: true, keep: true });
+    if (skin.live) return;
     // 预加载常用表情
     const pre = ["smile", "happy", "blush", "surprised", "thinking", "gentle", "pout", "sleepy"];
     for (const e of pre.filter(hasEmotion)) rig.load(assetUrl(skin.images[skin.emotions[e]])).catch(() => {});
@@ -68,6 +90,7 @@
   async function showImage(name, ms) {
     currentImage = name;
     window.__petImage = name;
+    if (skin.live) { live.show(name); return; }
     const rel = skin.images[name];
     if (!rel) return;
     const ov = skin.overlays && skin.overlays[name];
@@ -197,11 +220,12 @@
     if (now >= nextBlink) {
       blinkStart = now;
       nextBlink = now + 2.5 + Math.random() * 3.5;
-      if (Math.random() < 0.18) nextBlink = now + 0.32;
+      if (Math.random() < 0.18) nextBlink = now + 0.42;
     }
-    const bt = (now - blinkStart) / 0.17;
-    const blinkAmt = bt >= 0 && bt < 1 ? Math.sin(Math.PI * bt) : 0;
-    s.blink = sleeping ? 1 : Math.min(1, blinkAmt * 1.15);
+    // 0.1 秒合上，停一下，0.2 秒睁开：睁比闭慢，头尾都减速
+    const bt = now - blinkStart, soft = (x) => x * x * (3 - 2 * x);
+    const blinkAmt = bt < 0 || bt >= 0.34 ? 0 : bt < 0.1 ? soft(bt / 0.1) : bt < 0.14 ? 1 : 1 - soft((bt - 0.14) / 0.2);
+    s.blink = sleeping ? 1 : blinkAmt;
     // 口型：文字流进来的时候开合
     const speaking = talking && now - lastTextAt < 0.35;
     const mouthTarget = speaking ? Math.max(0, Math.sin(now * 17) * 0.6 + Math.sin(now * 7.3) * 0.4) : 0;
@@ -271,6 +295,7 @@
     typeTimer = setInterval(() => {
       i += 1;
       bubbleText.textContent = text.slice(0, i);
+      if (rig.speak) rig.speak(text[i - 1]);
       lastTextAt = performance.now() / 1000;
       if (i >= text.length) {
         clearInterval(typeTimer);
@@ -328,6 +353,7 @@
   api.on("ai:text", (t) => {
     if (!streamText) bubbleText.textContent = "";
     streamText += t;
+    if (rig.speak) rig.speak(t);
     talking = true;
     lastTextAt = performance.now() / 1000;
     bubbleText.textContent = streamText.replace(/^\s+/, "");
@@ -485,7 +511,8 @@
     wings: "wings", tail: "tail", objects: "item",
   };
   const SKIP_LAYERS = new Set(["blink", "mouth_open"]); // 眨眼 / 张嘴贴片盖在脸上，不参与判定
-  const FRONT_SET = new Set(["calm", "smile", "closed_smile", "surprised", "shy", "puff", "serious", "aggrieved"]);
+  const FRONT_SET = new Set(["calm", "smile", "closed_smile", "surprised", "shy", "puff", "serious", "aggrieved",
+    "wink", "idea", "cry", "nervous", "confused", "dark", "angry", "shocked", "teary"]);
   const maskCache = new Map(); // 图层文件 → { w, h, a: Uint8Array }
   function layerMask(file) {
     if (maskCache.has(file)) return maskCache.get(file);
@@ -546,7 +573,7 @@
     const [fu, fv] = r.face, [nu, nv] = r.neck, R = r.headRadius;
     const dx = (hit.u - fu) * aspect, dy = hit.v - fv;
     const inHead = Math.hypot(dx, dy) < R * 1.25, aboveEyes = hit.v < fv - R * 0.35;
-    const byLayer = layerRegion(hit);
+    const byLayer = hit.part || layerRegion(hit); // 模型在判定时已经知道点到哪个部件
     if (byLayer) {
       // 头顶的头发算摸头；衣服离身体中线远的是袖子
       if (byLayer === "hair" && inHead && aboveEyes) return "head";
@@ -591,8 +618,9 @@
     api.send("pet:touch", { region: t.region, count: t.count });
   }
   // 调试用：截图脚本用来测部位判定和模拟点击
-  window.__petRegion = (u, v) => touchRegion({ u, v });
-  window.__petTouch = (u, v) => onClick({ u, v });
+  const probe = (u, v) => (rig.at && rig.at(u, v)) || { u, v };
+  window.__petRegion = (u, v) => (rig.at && !rig.at(u, v) ? null : touchRegion(probe(u, v)));
+  window.__petTouch = (u, v) => onClick(probe(u, v));
   window.__petFace = () => skin.rig.face;
 
   // 主进程决定不走 AI（没设置、冷却中、正在回话）时，用本地台词

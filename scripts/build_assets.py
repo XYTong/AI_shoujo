@@ -162,6 +162,24 @@ SKINS = {
         "rig": {"neck": [0.49, 0.20], "face": [0.48, 0.14], "headRadius": 0.075,
                 "hairFrom": 0.12, "skirtFrom": 0.45, "anchor": [0.5, 1.0]},
     },
+    # Gemini猫猫的 Live2D 模型：GPT 画的分层图，用 PSD2Live 绑定后导出 .p2lrt（见 CREDITS.md）。
+    # 没有表情图，表情是一组脸部参数，写在 src/renderer/live.js 的 EXPR；这里把表情标签对到那些名字
+    "gemini_live": {
+        "character": "gemini",
+        "name": "Live2D·星芒",
+        "live": {"model": "gemini_live/gemini.p2lrt", "fallback": "gemini_front"},  # 载入失败时用的图片形象
+        "size": (971, 1619),
+        "baseWidth": 360,       # 手臂张开比较宽，这样人物和原来的正面图一样高
+        "emotions": {
+            "neutral": "calm", "smile": "smile", "gentle": "gentle", "happy": "happy", "laugh": "laugh",
+            "blush": "shy", "love": "love", "pout": "pout", "tsundere": "pout", "angry": "angry",
+            "sad": "sad", "surprised": "surprised", "thinking": "thinking", "confused": "confused",
+            "smug": "smug", "sleepy": "sleepy", "wink": "wink", "nervous": "nervous",
+            "determined": "serious", "dark": "dark",
+        },
+        "rig": {"neck": [0.5, 0.212], "face": [0.5, 0.157], "headRadius": 0.075, "topV": 0.004,
+                "hairFrom": 0.14, "skirtFrom": 0.36, "anchor": [0.5, 0.957]},
+    },
     # Gemini猫猫：星芒原设定服装的 4 张透明底全身立绘（没有安静的姿势，常驻用最符合她性格的猫爪眨眼）
     "gemini_full": {
         "character": "gemini",
@@ -535,9 +553,22 @@ def detect_legs(path: Path) -> list[float] | None:
     return [round(float(leg_top) / h, 4), round(float(leg_bot) / h, 4)]
 
 
+def live_entry(skin: dict) -> dict:
+    """Live2D 模型的清单条目：字段和图片形象一样，只是没有图片"""
+    return {"character": skin["character"], "name": skin["name"], "size": list(skin["size"]), "images": {},
+            "emotions": skin["emotions"], "specials": [], "rig": skin["rig"], "overlays": {},
+            "baseWidth": skin["baseWidth"], "live": skin["live"]}
+
+
 def main() -> int:
     manifest = {"emotions": EMOTIONS, "skins": {}}
     for key, skin in SKINS.items():
+        if "live" in skin:
+            if (OUT / skin["live"]["model"]).exists():
+                manifest["skins"][key] = live_entry(skin)
+            else:
+                print(f"[跳过] {key}: 没有模型文件 {skin['live']['model']}", file=sys.stderr)
+            continue
         # 两种来源：sources = 本仓库里的目录（按文件名取图片名）；files = 明确列出的 {图片名: 路径}
         if "files" in skin:
             named = [(n, Path(f)) for n, f in skin["files"].items() if Path(f).exists()]
