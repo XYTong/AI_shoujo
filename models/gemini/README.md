@@ -9,8 +9,9 @@
 | 位置 | 内容 |
 |---|---|
 | `Gemini.pmx` + `tex/` | MMD 模型，带骨骼、表情和物理，92,562 个三角面。两样要放在一起 |
-| `scripts/` | 全部建模脚本 |
 | `preview.jpg`、`expressions.jpg` | 各角度预览、表情总表 |
+
+建模脚本在 [tools/image-to-3d](../../tools/image-to-3d/README.md)：通用部分是一条“图 → 3D”管线，她自己的数据在 `characters/gemini/`。下文提到的脚本都在这两处。
 
 为了不让仓库变得太大，下面这些没有放进来：Blender 工程（`Gemini_骨骼.blend`、`Gemini.blend`）、`Gemini.glb`、原始贴图 `textures/`、制作用的分层图和参考图 `art/`、渲染图和试跳视频 `renders/`。下文提到它们时，指的是作者本地的完整工程。
 
@@ -24,17 +25,17 @@
 
 - **正面**以 `Gemini_主图_03` 为准，按像素对齐。
 - **侧面和背面**以多视角参考图为准（头部、全身的侧面和背面、饰品和鞋的细节图）。
-- **身体侧面的厚度**在 `shape.py`：表里是逐行量出的“原来的前后位置 → 参考图的前后位置”。皮肤、衣服、饰品按同一个位移场前后移动，所以正面轮廓和衣服的贴合都不变。
+- **身体侧面的厚度**在 `depth.py`：表里是逐行量出的“原来的前后位置 → 参考图的前后位置”。皮肤、衣服、饰品按同一个位移场前后移动，所以正面轮廓和衣服的贴合都不变。
 - **脸**是全四边面，眼睛和嘴周围有闭合的环线，给以后的眨眼和口型用。
 - **身体**从脖子到手指、脚尖是一整张连续的四边面网格。肩、肘、腕、胯、膝、踝都有环线，给以后绑骨用。肩宽和上臂按主图量。
 - **眼睛所在的脸面**接近平面，向两侧斜约 24 度。第二版斜了约 40 度，所以一转头远侧的眼睛就变窄。
 - **头发**在 `hair.py`，全部是有厚度的发束，左右镜像。刘海一缕缕分开；脑后的头发往两边搭进丸子头；长发分前后两层加卷出去的几缕。
-- **头发的贴图**由 `bake_hair.py` 把正面、侧面、背面三张参考图按朝向投到每一片头发上，烘成 `头发_绘.png`；长发用 `头发_长.png`。**改了头发的形状后要重新运行它。**
-- **猫耳**在 `ears.py`，前面凹、背面鼓，有厚度。**尾巴**在 `tail.py`，中线和粗细在 `tail_path.py`。两者的贴图由 `prep_ears.py` 生成。
-- **星星、耳坠、链子**在 `gems.py` 和 `cloth.py`，宝石前后凸起，金边有厚度。
+- **头发的贴图**由 `prep/bake_hair.py` 把正面、侧面、背面三张参考图按朝向投到每一片头发上，烘成 `头发_绘.png`；长发用 `头发_长.png`。**改了头发的形状后要重新运行它。**
+- **猫耳**在 `ears.py`，前面凹、背面鼓，有厚度。**尾巴**在 `tail.py`，中线和粗细在 `tail_path.py`。两者的贴图由 `prep/ears.py` 生成。
+- **星星、耳坠、链子**在 `gems.py` 和 `cloths.py`，宝石前后凸起，金边有厚度。
 - **材质**是动画着色：明暗硬切、阴影偏色、反向外壳描边。刘海投在脸上的影子画在脸的贴图里（`脸_皮肤_带影.png`）。
-- **边缘光**的颜色、强度、方向、宽度可以单独调：改 `scripts/lib.py` 里的 `RIM`，或在 Blender 的“动画着色”节点组里改同名节点。
-- **眉毛和睫毛透过刘海**：刘海单独一张带透明度的贴图（`prep_bangs.py` 生成），盖住眉眼的地方不透明度最低 60%。以前那种挪到头发前面的副本已去掉，因为自由转动视角时会飘在眼前。
+- **边缘光**的颜色、强度、方向、宽度可以单独调：改 `look.py` 里的 `RIM`，或在 Blender 的“动画着色”节点组里改同名节点。
+- **眉毛和睫毛透过刘海**：刘海单独一张带透明度的贴图（`prep/bangs.py` 生成），盖住眉眼的地方不透明度最低 60%。以前那种挪到头发前面的副本已去掉，因为自由转动视角时会飘在眼前。
 - **阴影有两种**：随光变的由材质现算；脖子、袜褶、刘海落在额头上的影子是固定的，导出 PMX 时烘进贴图。
 
 ## 骨骼、表情和物理
@@ -46,7 +47,7 @@
 
 ![表情总表](expressions.jpg)
 
-- **物理**（`rig_phys.py`）：183 个刚体、283 个关节。裙子只和腿、胯碰撞；手臂不碰裙子和头发，不然叉腰时会把裙子掀起来。
+- **物理**（`phys.py`）：183 个刚体、283 个关节。裙子只和腿、胯碰撞；手臂不碰裙子和头发，不然叉腰时会把裙子掀起来。
 - **导出**：`mmd_export.py` 合并材质、烘焙固定阴影、生成明暗条，`pmx_write.py` 写文件。
 
 **在 MMD 里用**：直接载入 `Gemini.pmx`，再载入 TDA 用的动作。
@@ -54,26 +55,14 @@
 
 ## 重新生成
 
-需要完整工程（`textures/` 和 `art/`），只有仓库里的文件跑不起来。在工程根目录运行。`python` 需要 numpy、scipy、opencv、scikit-image、Pillow。
-
-**先把 Blender 的用户目录指到一个空文件夹。** 不然 `--factory-startup` 会当作没有启用任何插件，把你已装插件自带的库清掉（下次正常打开 Blender 会自动装回）。
+环境和用法见 [管线说明](../../tools/image-to-3d/README.md)。在 `tools/image-to-3d/` 里运行：
 
 ```
-$env:BLENDER_USER_RESOURCES = "$env:TEMP\blender_gemini"                          # PowerShell，只对当前窗口有效
-python scripts/bake_hair.py                                                       # 只有改了头发的形状才需要
-python scripts/prep_ears.py                                                       # 只有改了猫耳轮廓或尾巴才需要
-blender -b --factory-startup --python scripts/prep_bangs.py                       # 跑过 bake_hair.py 之后要跑
-python scripts/prep_eyepatch.py                                                   # 只有改了脸的贴图才需要
-blender -b --factory-startup --python scripts/build_rig.py -- --final             # 生成 PMX、带骨骼的 blend 和 glb，需要 mmd_tools
-blender -b --factory-startup --python scripts/build.py -- --shots renders/单张 front side back L0 L25 R25 L90 R90
-python scripts/compare_refs.py                                                    # 和参考图对比
+python run.py --设置 素材=放 art、export、textures 的文件夹
+python run.py gemini --不等确认
 ```
 
-`--final` 要用到 mmd_tools：把它复制到上面那个空文件夹的 `extensions/user_default/` 里。`build.py --save` 只生成没有骨骼的外形，会覆盖 `Gemini.blend` 和 glb，平时不用。
-
-镜头名：`T0`、`T45`、`T90`、`T180`、`TR90` 是头部，`F0`、`F45`、`F90`、`F180` 是全身，和参考图同大小、同高度，可以直接叠图。`L25` 是脸转向画面左 25 度，`R25` 是转向画面右；可用 0、15、25、35、45、60、90、120、150、180。`LF25`、`RF25` 是脸的特写。
-
-检查用的脚本：`check_views.py`（白模、线框、棋盘格）、`check_mesh.py`（破面）、`check_light.py`（转动灯光和关灯）、`check_sheets.py`（拼检查图）、`compare_views.py`（和参考图同角度叠图、量重合度）、`check_face_shapes.py`（闭眼和口型）。`build.py` 加 `--count` 会列出各部分的三角面数。
+原画和参考图 `art/` 不在仓库里，只有仓库里的文件生成不了她。素材齐全时约 3 分钟从头生成，得到的 `Gemini.pmx` 和这里的逐字节一样。
 
 ## 检查结果
 
@@ -107,7 +96,7 @@ python scripts/compare_refs.py                                                  
 **跳舞**
 
 1. **跨步很大的动作，脚够不到目标点。** 腿短约 8%，四支舞里有 1% 到 31% 的帧差 0.1 单位以上（TDA 自己是 0% 到 19%），看起来是脚略微离地或往里收。
-2. **抬腿时大腿会轻微穿过裙子**，平均约 3% 到 6% 的裙子顶点。
+2. **抬腿时大腿会轻微穿过裙子**，平均约 3% 到 6% 的裙子顶点；腿踢到 90 度时，大腿会从前裙摆穿出来。
 3. **袖子很宽**，双手抱胸、贴身时会互相穿插；快速转身时偶尔有一两缕长发穿过外套。
 4. 只在 Blender 里用 mmd_tools 试跳过，**还没在 MMD 软件里实际跑过**，描边粗细和物理手感可能要微调。
 

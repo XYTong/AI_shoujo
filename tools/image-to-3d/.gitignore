@@ -1,0 +1,9 @@
+out/
+本机设置.json
+__pycache__/
+*.blend
+*.blend1
+*.pyc
+characters/*/确认.json
+characters/*/art/
+characters/_自检*/
