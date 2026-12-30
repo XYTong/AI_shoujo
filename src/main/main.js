@@ -8,6 +8,7 @@ const { Store } = require("./store");
 const { AIClient, friendlyError } = require("./ai");
 const { LongMemory } = require("./memory");
 const { findClaude, sanitizeEnv } = require("./claude-cli");
+const { findCodex } = require("./codex-cli");
 const { EMOTIONS, MOTIONS } = require("../shared/vocab");
 
 sanitizeEnv(process.env); // 从 Claude Code 会话里启动（调试）时，去掉会话专用环境变量
@@ -404,17 +405,19 @@ const TOUCH_TEXT = {
 };
 const TOUCH_COOLDOWN = 5000; // 两次 AI 回应之间至少隔这么久，期间的点击用本地台词，免得刷用量
 let lastTouchAI = 0;
-let claudeFound = { at: 0, path: null };
+const localFound = {}; // kind → { at, custom, path }
 
-/** 当前 AI 服务看起来能用吗（不发请求，只看有没有 Key / 模型 / claude 程序） */
+/** 当前 AI 服务看起来能用吗（不发请求，只看有没有 Key / 模型 / 本机程序） */
 function aiReady() {
   const cfg = store.get();
   const p = cfg.providers[cfg.provider];
   if (!p) return false;
-  if (p.kind === "claude-code") {
-    // 查找 claude 要跑一次 where，缓存一分钟
-    if (Date.now() - claudeFound.at > 60000) claudeFound = { at: Date.now(), path: findClaude(p.baseURL) };
-    return !!claudeFound.path;
+  const find = { "claude-code": findClaude, codex: findCodex }[p.kind];
+  if (find) {
+    // 查找程序要跑一次 where，缓存一分钟
+    let f = localFound[p.kind];
+    if (!f || f.custom !== p.baseURL || Date.now() - f.at > 60000) f = localFound[p.kind] = { at: Date.now(), custom: p.baseURL, path: find(p.baseURL) };
+    return !!f.path;
   }
   if (!p.model) return false;
   if (store.hasKey(cfg.provider) || p.noKey) return true;
@@ -540,6 +543,7 @@ function registerIpc() {
   ipcMain.handle("memory:consolidate", () => runMemory(true));
   ipcMain.handle("chat:busy", () => chatBusy);
   ipcMain.handle("claude:detect", (_e, custom) => findClaude(String(custom || "").trim()));
+  ipcMain.handle("codex:detect", (_e, custom) => findCodex(String(custom || "").trim()));
 }
 
 // ---------- 启动 ----------

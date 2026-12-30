@@ -75,30 +75,33 @@
   function fillProvider() {
     const id = $("provider").value;
     const p = cfg.providers[id];
-    const cc = p.kind === "claude-code";
+    const cc = p.kind === "claude-code", cx = p.kind === "codex", local = cc || cx;
     $("base-url").value = p.baseURL || "";
-    $("base-url-label").textContent = cc ? "claude 程序路径" : "Base URL";
-    $("base-url").placeholder = cc ? "留空 = 自动查找"
+    $("base-url-label").textContent = local ? `${cc ? "claude" : "codex"} 程序路径` : "Base URL";
+    $("base-url").placeholder = local ? "留空 = 自动查找"
       : p.kind === "anthropic" ? "留空 = 官方地址 https://api.anthropic.com" : "例如 https://api.example.com/v1";
     $("model").value = p.model || "";
     $("model").placeholder = cc ? "留空 = 账号默认；也可填 sonnet / opus / haiku"
+      : cx ? "留空 = 跟随 ChatGPT 的默认；也可点右边选一个"
       : p.kind === "anthropic" ? "例如 claude-opus-5-5" : "点右边「获取模型列表」选一个";
     $("effort").value = p.effort || "low";
-    $("effort-row").style.display = p.kind === "anthropic" || cc ? "" : "none";
+    $("effort-row").style.display = p.kind === "anthropic" || local ? "" : "none";
     $("anthropic-hint").style.display = p.kind === "anthropic" ? "" : "none";
     $("cc-hint").style.display = cc ? "" : "none";
-    $("key-row").style.display = cc ? "none" : "";
-    if (cc) detectClaude();
+    $("cx-hint").style.display = cx ? "" : "none";
+    $("key-row").style.display = local ? "none" : "";
+    if (local) detectLocal();
     $("api-key").value = "";
     $("key-state").textContent = cfg.keys[id] ? "（已保存，已加密）" : p.noKey ? "（本地模型通常不需要）" : "（未设置）";
     $("model-list").innerHTML = "";
   }
 
-  async function detectClaude() {
-    const el = $("cc-path");
-    el.textContent = "（正在查找 claude…）";
-    const found = await api.invoke("claude:detect", $("base-url").value.trim());
-    el.textContent = found ? `（已找到：${found}）` : "（没找到 claude 程序：请先安装 Claude Code，或在下面填写它的路径）";
+  async function detectLocal() {
+    const cx = cfg.providers[$("provider").value].kind === "codex";
+    const el = $(cx ? "cx-path" : "cc-path"), exe = cx ? "codex" : "claude";
+    el.textContent = `（正在查找 ${exe}…）`;
+    const found = await api.invoke(`${exe}:detect`, $("base-url").value.trim());
+    el.textContent = found ? `（已找到：${found}）` : `（没找到 ${exe} 程序：请先安装 ${cx ? "ChatGPT 桌面版" : "Claude Code"}，或在下面填写它的路径）`;
     el.className = found ? "ok" : "bad";
   }
 
@@ -148,14 +151,14 @@
   async function set(patch) { cfg = await api.invoke("cfg:set", patch); }
 
   $("provider").addEventListener("change", fillProvider);
-  $("base-url").addEventListener("change", () => { if (cfg.providers[$("provider").value].kind === "claude-code") detectClaude(); });
+  $("base-url").addEventListener("change", () => { if (["claude-code", "codex"].includes(cfg.providers[$("provider").value].kind)) detectLocal(); });
 
   async function saveAI() {
     const id = $("provider").value;
     const key = $("api-key").value.trim();
     if (key) await api.invoke("key:set", id, key);
     const patch = { provider: id, providers: { [id]: { baseURL: $("base-url").value.trim(), model: $("model").value.trim() } } };
-    if (cfg.providers[id].kind === "anthropic" || cfg.providers[id].kind === "claude-code") patch.providers[id].effort = $("effort").value;
+    if (["anthropic", "claude-code", "codex"].includes(cfg.providers[id].kind)) patch.providers[id].effort = $("effort").value;
     await set(patch);
     cfg = await api.invoke("cfg:get");
     render();

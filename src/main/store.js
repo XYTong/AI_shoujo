@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const { app, safeStorage } = require("electron");
+const { findCodex } = require("./codex-cli");
 
 // 人设参考：萌娘百科「Claude娘」条目（社区二创设定）+ 本仓库立绘；去掉了封号梗、邪教圣女等不适合温柔桌宠的部分
 const DEFAULT_PERSONA = `你是「Claude大小姐」（也叫 Claude娘、小C、小克），住在对方电脑桌面上的大小姐。
@@ -48,7 +49,8 @@ const CHAR_DEFAULTS = {
   claude: { persona: DEFAULT_PERSONA, skin: "claude_noble" },
   // 默认用「正面·表情全」：设定图的 8 个表情都在，脸和名字对得上；原来的图库立绘留作可选形象。
   // Gemini猫猫默认用 Live2D 模型，图片形象都留作可选
-  gpt: { persona: GPT_PERSONA, skin: "gpt_front" },
+  // provider：本机有这个服务时，第一次切到她就默认用它（GPT白龙娘用本机的 ChatGPT）
+  gpt: { persona: GPT_PERSONA, skin: "gpt_front", provider: "chatgpt" },
   gemini: { persona: GEMINI_PERSONA, skin: "gemini_live" },
   grok: { persona: GROK_PERSONA, skin: "grok_front" },
 };
@@ -69,7 +71,7 @@ const OLD_DEFAULT_PERSONAS = [`你是「Claude大小姐」，一位住在用户�
 - 对方累了就提醒休息，难过就安慰，开心就一起开心。不说教，不冷漠。`];
 
 const DEFAULTS = {
-  version: 9,
+  version: 10,
   onboarded: false,    // 第一次启动时弹出欢迎页（引导选 AI），弹过就不再弹
   character: "claude", // 当前角色；下面的 persona / skin / provider 是当前角色的，其他角色的存在 chars 里
   chars: {},
@@ -93,6 +95,8 @@ const DEFAULTS = {
   providers: {
     // 用本机 Claude Code 的订阅登录（Pro / Max）；baseURL 字段 = claude 程序路径（留空自动查找），model 留空 = 账号默认模型
     claudecode: { label: "Claude 订阅（本机 Claude Code，免 API Key）", kind: "claude-code", baseURL: "", model: "", effort: "low", noKey: true },
+    // 用本机 ChatGPT 桌面版（自带的 codex 程序）的账号登录；baseURL 字段 = codex 程序路径（留空自动查找），model 留空 = 跟随 ChatGPT 的默认模型
+    chatgpt: { label: "ChatGPT 账号（本机 ChatGPT，免 API Key）", kind: "codex", baseURL: "", model: "", effort: "low", noKey: true },
     anthropic: { label: "Anthropic Claude", kind: "anthropic", baseURL: "", model: "claude-opus-5-5", effort: "low" },
     openai: { label: "OpenAI", kind: "openai", baseURL: "https://api.openai.com/v1", model: "" },
     deepseek: { label: "DeepSeek 深度求索", kind: "openai", baseURL: "https://api.deepseek.com/v1", model: "" },
@@ -188,6 +192,11 @@ class Store {
       this.data.skin = up(this.data.character, this.data.skin);
       for (const [id, c] of Object.entries(this.data.chars || {})) if (c && c.skin) c.skin = up(id, c.skin);
     }
+    if (ver < 10) {
+      // GPT白龙娘改用本机 ChatGPT：只换以前跟着 Claude 订阅走的，或者选了 OpenAI 却没填 Key 的；本机没装 ChatGPT 就不动
+      const g = this.data.character === "gpt" ? this.data : (this.data.chars || {}).gpt;
+      if (g && (g.provider === "claudecode" || (g.provider === "openai" && !this.secrets.openai)) && findCodex()) g.provider = "chatgpt";
+    }
     this.data.version = DEFAULTS.version;
     if (!CHAR_DEFAULTS[this.data.character]) this.data.character = "claude";
     this.data.persona = upgradePersona(this.data.character, this.data.persona);
@@ -208,7 +217,7 @@ class Store {
     if (!Array.isArray(this.history)) this.history = [];
   }
 
-  /** 切换角色：当前角色的人设 / 形象 / AI 服务存进 chars，换上新角色的（第一次切过去时沿用现在的 AI 服务） */
+  /** 切换角色：当前角色的人设 / 形象 / AI 服务存进 chars，换上新角色的（第一次切过去时用她的默认服务，没有就沿用现在的） */
   switchCharacter(id) {
     const cur = this.data.character;
     if (id === cur || !CHAR_DEFAULTS[id]) return false;
@@ -221,6 +230,7 @@ class Store {
     this.data.persona = upgradePersona(id, saved.persona) || this.defaultPersona(id);
     this.data.skin = saved.skin || this.defaultSkin(id);
     if (saved.provider && this.data.providers[saved.provider]) this.data.provider = saved.provider;
+    else if (CHAR_DEFAULTS[id].provider === "chatgpt" && findCodex()) this.data.provider = "chatgpt";
     this.historyFile = this.historyPath(id);
     this._loadHistory();
     this.saveNow();

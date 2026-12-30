@@ -70,7 +70,7 @@ GPT、Grok 默认用「正面·表情全」形象（设定图的 8 个表情）�
 
 **表情只对应真有的图**：每个形象的 `emotions` 只写脸上确实是这个表情的图。AI 的提示词和右键「表情」菜单只列出当前形象有的表情；同一张图的几个表情在菜单里合成一项。台词或 AI 用到没有的表情时，保持现在的样子，不拿别的图凑数。
 
-每个角色各自保存人设、AI 服务、形象、对话记录和长期记忆。第一次切到新角色时，AI 服务沿用当前的设置，之后可以在设置里单独改（比如给 GPT娘 配 OpenAI 的 Key）。数据文件也分开：Claude 用 `history.json` 和 `memory.json`，其他角色用 `history-<角色>.json` 和 `memory-<角色>.json`。
+每个角色各自保存人设、AI 服务、形象、对话记录和长期记忆。第一次切到新角色时，AI 服务沿用当前的设置（GPT白龙娘例外：本机装了 ChatGPT 时默认用它），之后可以在设置里单独改（比如给 Grok雌小鬼 配别的 Key）。数据文件也分开：Claude 用 `history.json` 和 `memory.json`，其他角色用 `history-<角色>.json` 和 `memory-<角色>.json`。
 
 ## 运行（开发模式）
 
@@ -159,6 +159,7 @@ git push origin v1.0.0
   ```
 
   模型留空就用账号的默认模型，也可以填 `sonnet`、`opus`、`haiku`。聊天会占用订阅的用量额度，和 claude.ai 共用。每句话都要启动一次 claude，所以第一个字会比直接用 API 晚 1 秒左右。
+- **ChatGPT 账号（免 API Key）**：用本机 ChatGPT 桌面版（或 Codex）里登录的账号聊天，GPT白龙娘默认用它。程序会调用本机的 `codex app-server`：关掉所有工具，不加载你配置的 MCP，也不会存进 ChatGPT 的聊天记录。查找顺序：设置里填的路径、PATH、`~/.local/bin`、ChatGPT 桌面版自带的 codex。模型留空就跟随 ChatGPT 的默认，也可以点「获取模型列表」选一个。聊天会占用账号的 Codex 用量。
 - **Anthropic API**：填 Anthropic API Key；也可以留空，程序会读取环境变量 `ANTHROPIC_API_KEY` 或 `ant auth login` 登录后的凭据。默认模型 `claude-opus-5-5`，思考深度（effort）默认 `low`，聊天时回复更快。使用官方地址时，会开启服务端的拒答兜底（refusal fallbacks）。
 - **其他模型**：DeepSeek、通义千问、Kimi、智谱 GLM、Gemini、OpenRouter、Ollama 都走 OpenAI 兼容接口。选服务商、填 Key，点「获取模型列表」选一个模型即可。「自定义」可以填任意 OpenAI 兼容地址。
 

@@ -72,7 +72,7 @@ GPT and Grok default to the "Front · all expressions" look (the 8 expressions f
 
 **Expressions only map to real art**: each look's `emotions` lists only images whose face really shows that expression. The AI prompt and the right-click Expressions menu offer only the expressions the current look has; several expressions on one image share one menu entry. When a line or the AI asks for one that's missing, she keeps her current face instead of borrowing an unrelated image.
 
-Each character keeps her own persona, AI service, look, chat history and long-term memory. The first time you switch to a new character she uses your current AI settings; after that you can set them separately (for example an OpenAI key just for GPT). Data files are separate too: Claude uses `history.json` and `memory.json`, the others `history-<character>.json` and `memory-<character>.json`.
+Each character keeps her own persona, AI service, look, chat history and long-term memory. The first time you switch to a new character she uses your current AI settings (except GPT, who uses the ChatGPT app if it is installed); after that you can set them separately (for example an OpenAI key just for GPT). Data files are separate too: Claude uses `history.json` and `memory.json`, the others `history-<character>.json` and `memory-<character>.json`.
 
 ## Running from source
 
@@ -161,6 +161,7 @@ Right-click → 设置（AI 模型 / API） (Settings):
   ```
 
   Leave the model empty for your account's default, or enter `sonnet`, `opus` or `haiku`. Chatting uses your subscription's usage, shared with claude.ai. Each message starts `claude` once, so the first word arrives about a second later than with the API.
+- **ChatGPT account (no API key)**: chats with the account signed in to the ChatGPT desktop app (or Codex) on this computer; GPT White Dragon uses it by default. The app runs the local `codex app-server` with every tool turned off, none of your MCP servers, and nothing saved to your ChatGPT history. It looks for `codex` in this order: the path set in settings, PATH, `~/.local/bin`, and the one bundled with the ChatGPT desktop app. Leave the model empty to follow ChatGPT's default, or click 获取模型列表 (Fetch models) to pick one. Chatting uses your account's Codex usage.
 - **Anthropic API**: enter an Anthropic API key, or leave it empty to use the `ANTHROPIC_API_KEY` environment variable or credentials from `ant auth login`. Default model `claude-opus-5-5` with effort `low` for snappier replies. With the official endpoint, server-side refusal fallbacks are turned on.
 - **Other models**: DeepSeek, Qwen, Kimi, Zhipu GLM, Gemini, OpenRouter and Ollama all go through the OpenAI-compatible API. Pick a provider, enter the key, click 获取模型列表 (Fetch models) and choose one. 自定义 (Custom) takes any OpenAI-compatible endpoint.
 
