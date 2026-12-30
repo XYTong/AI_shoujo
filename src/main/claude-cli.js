@@ -207,4 +207,4 @@ function friendlyClaudeCodeError(e) {
   return "Claude Code 出了点小问题：" + String(e.message).slice(0, 120);
 }
 
-module.exports = { findClaude, streamClaudeCode, friendlyClaudeCodeError, sanitizeEnv, buildPrompt };
+module.exports = { findClaude, streamClaudeCode, friendlyClaudeCodeError, sanitizeEnv, buildPrompt, killTree };

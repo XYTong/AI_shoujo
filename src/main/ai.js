@@ -4,6 +4,10 @@ const OpenAI = require("openai");
 const path = require("path");
 const { EMOTIONS, MOTIONS } = require("../shared/vocab");
 const { streamClaudeCode, friendlyClaudeCodeError, findClaude } = require("./claude-cli");
+const { streamCodex, listCodexModels, friendlyCodexError } = require("./codex-cli");
+
+// 走本机程序的账号登录，模型可以留空（用账号默认的）
+const LOCAL_LOGIN = new Set(["claude-code", "codex"]);
 
 // 这些模型支持服务端拒答兜底（refusal fallbacks），只在官方地址时开启
 const FALLBACK_MODELS = new Set(["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"]);
@@ -89,6 +93,8 @@ function friendlyError(e) {
   if (e && (e.name === "AbortError" || /aborted/i.test(String(e.message)))) return null;
   const cc = friendlyClaudeCodeError(e);
   if (cc !== undefined) return cc;
+  const cx = friendlyCodexError(e);
+  if (cx !== undefined) return cx;
   if (status === 401 || status === 403) return "API Key 好像不对，或者没有权限呢……去设置里检查一下吧。";
   if (status === 404) return "找不到这个模型或接口地址，检查一下模型名和 Base URL 吧。";
   if (status === 429) return "请求太频繁或额度用完了，稍等一会儿再和我说话吧。";
@@ -113,7 +119,7 @@ class AIClient {
   /** 后台一次性调用（整理记忆用）：不影响、也不会被正在进行的对话打断，返回完整文本 */
   async complete(system, userText, { maxTokens = 2000, timeoutMs = 150000 } = {}) {
     const { p, key } = this._provider();
-    if (!p.model && p.kind !== "claude-code") throw new Error("没有设置模型");
+    if (!p.model && !LOCAL_LOGIN.has(p.kind)) throw new Error("没有设置模型");
     const signal = AbortSignal.timeout(timeoutMs);
     const messages = [{ role: "user", content: userText }];
     if (p.kind === "claude-code") {
@@ -121,6 +127,15 @@ class AIClient {
       await streamClaudeCode({
         cliPath: p.baseURL, system, messages, model: p.model, effort: "low", signal, timeoutMs,
         workDir: path.join(path.dirname(this.store.file), "claude-code-memory"), // 和对话分开，避免同时写同一个提示文件
+      }, (t) => { out += t; });
+      if (signal.aborted) throw new Error("整理记忆超时");
+      return out;
+    }
+    if (p.kind === "codex") {
+      let out = "";
+      await streamCodex({
+        cliPath: p.baseURL, system, messages, model: p.model, effort: "low", signal, timeoutMs,
+        workDir: path.join(path.dirname(this.store.file), "chatgpt"),
       }, (t) => { out += t; });
       if (signal.aborted) throw new Error("整理记忆超时");
       return out;
@@ -175,7 +190,7 @@ class AIClient {
     const parser = new TagParser((t) => { full += t; handlers.onText(t); }, handlers.onTag);
     try {
       const { p, key } = this._provider();
-      if (!p.model && p.kind !== "claude-code") throw new Error("请先在设置里填写模型名称（可以点「获取模型列表」）");
+      if (!p.model && !LOCAL_LOGIN.has(p.kind)) throw new Error("请先在设置里填写模型名称（可以点「获取模型列表」）");
       const system = buildSystem(cfg, this._memoryText(cfg), this.getEmotions ? this.getEmotions() : null);
       const messages = buildMessages(history, cfg.maxHistoryTurns || 20);
       if (!messages.length) throw new Error("没有可发送的消息");
@@ -185,6 +200,13 @@ class AIClient {
         await streamClaudeCode({
           cliPath: p.baseURL, system, messages, model: p.model, effort: p.effort,
           signal: controller.signal, workDir: path.join(path.dirname(this.store.file), "claude-code"),
+        }, (t) => parser.push(t));
+        parser.end();
+      } else if (p.kind === "codex") {
+        // 本机 ChatGPT（codex 程序）+ 你的 ChatGPT 账号登录；baseURL 字段在这里表示 codex 程序路径（留空自动查找）
+        await streamCodex({
+          cliPath: p.baseURL, system, messages, model: p.model, effort: p.effort,
+          signal: controller.signal, workDir: path.join(path.dirname(this.store.file), "chatgpt"),
         }, (t) => parser.push(t));
         parser.end();
       } else if (p.kind === "anthropic") {
@@ -243,6 +265,9 @@ class AIClient {
       if (!findClaude(p.baseURL)) throw new Error("找不到 claude 程序，请先安装 Claude Code 并登录");
       // Claude Code 接受别名；留空 = 跟随你账号的默认模型
       return ["sonnet", "opus", "haiku", "claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"];
+    }
+    if (p.kind === "codex") {
+      try { return await listCodexModels(p.baseURL); } catch (e) { throw new Error(friendlyCodexError(e) || e.message); }
     }
     if (p.kind === "anthropic") {
       for await (const m of this._anthropic(p, key).models.list()) ids.push(m.id);

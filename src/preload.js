@@ -6,7 +6,7 @@ const SEND = new Set([
   "panel:open", "chat:send", "chat:abort", "pet:say-local", "pet:touch",
 ]);
 const INVOKE = new Set([
-  "cfg:get", "cfg:set", "key:set", "models:list", "history:get", "history:clear", "chat:busy", "claude:detect",
+  "cfg:get", "cfg:set", "key:set", "models:list", "history:get", "history:clear", "chat:busy", "claude:detect", "codex:detect",
   "memory:get", "memory:set", "memory:clear", "memory:consolidate",
 ]);
 const ON = new Set([
